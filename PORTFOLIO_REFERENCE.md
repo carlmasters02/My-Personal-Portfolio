@@ -93,9 +93,9 @@ Two-column `.about-grid`. Left: bio paragraphs + three stat counters. Right: `.c
 Stats (each opens the drill-down modal). The final number is written as the `.stat-number` text in the HTML so it reads correctly without JS; `script.js` stores it as `data-target`, resets to 0, and counts up on scroll:
 | Stat | Number in HTML | Source array in script.js |
 |---|---|---|
-| Real Projects | `13` | `projects` |
+| Real Projects | `14` | `projects` |
 | Languages | `3` | `languages` |
-| Hackathons | `11` | `hackathons` |
+| Hackathons | `12` | `hackathons` |
 
 ### Skills (`#skills`) — `02 / skills`, "What I Know"
 Four `.skill-category` buttons in a 2×2 grid (one column under 900px), each opening the category → skill modal:
@@ -110,11 +110,12 @@ Four `.skill-category` buttons in a 2×2 grid (one column under 900px), each ope
 Descriptions live in the `skillData` object in `script.js` (`Languages` is derived from the `languages` array so the two never drift). Logos from `skillLogos` (icons/*.webp) only render when every skill in the category has one.
 
 ### Projects (`#projects`) — `03 / projects`, "What I've Built"
-Vertical `.timeline` of selected projects, 13 items, newest first. Subheaders (`timeline-org`) hold only the event and links; teammates and roles go in the description or hackathon-boxes, never the subheader.
+Vertical `.timeline` of selected projects, 14 items, newest first. Subheaders (`timeline-org`) hold only the event and links; teammates and roles go in the description or hackathon-boxes, never the subheader.
 
 | Date | Project | Anchor | Notes |
 |---|---|---|---|
 | December 2026 | **Echo Chamber** (`is-live`) | `#echo-chamber` | GEMAI #002 Game Night · echo-chamber.base44.app (Base44 game, not a GitHub repo) |
+| November 2026 | **Humagination** (`is-live`) | `#humagination` | TUJ Fall 2026 Hackathon · humagination.vercel.app · tuj-hackathon-november-2026 |
 | November 2026 – Present | **Komainu** (`is-live`) | `#komainu` | Agent Harness Build Night · komainu |
 | November 2026 | **RoomLedger** | `#roomledger` | Daytona HackSprint Tokyo · room-ledger |
 | November 2026 | **PatchSwarm** | `#patchswarm` | Agent Forge AI Hackathon (Nov) · patch-swarm |
@@ -137,7 +138,7 @@ Two subsections on one page.
 
 **Education & Career** timeline (3 items): B.S. Cybersecurity at Temple University Japan (2025–Present, `is-live`) · U.S. Marine Corps 0842 Field Artillery Radar Operator + KMI Custodian (2021–2025) · High School Diploma, Lake Minneola HS (2017–2021). Military entries link out to official references (AN/TPS-80, AN/TPQ-48, AN/TPQ-46, KMI, CMC, CMT).
 
-**Events & Competitions** timeline (22 items, newest first; same-month order is confirmed, keep it):
+**Events & Competitions** timeline (23 items, newest first; same-month order is confirmed, keep it):
 
 | Date | Event | Notes |
 |---|---|---|
@@ -146,6 +147,7 @@ Two subsections on one page.
 | Nov 2026 | GDG DevFest Tokyo 2026 | KITTE Marunouchi; attended Coding with AI + AI in Production tracks; 2 hackathon-boxes |
 | Nov 2026 | Base44 Japan Community Event Vol.1 | Keynote, case studies, workshop, networking; nothing built; not counted as a hackathon |
 | Nov 2026 | Tokyo Tech Talks #10: Is It Too Late to Start an AI Startup? | Tim Romero talk at Build+; 2 hackathon-boxes (Takeaways / Opportunities in Japan) |
+| Nov 2026 | TUJ Fall 2026 Hackathon | Nov 21–22, "Anti-AI" theme; team (full names: Carl Masters, Bristy Das, Rishika Bajaj, Marquise Silva); built **Humagination**; 2 hackathon-boxes (Team / Hosts & Judges); `event-link` → `#humagination` |
 | Nov 2026 | Agent Harness Build Night | +81 Builders / Neo4j / ai&; with Sususu; built **Komainu**; 2 hackathon-boxes; `event-link` → `#komainu` |
 | Nov 2026 | AI Builders Tokyo After Party | Minato City; networking mixer closing the AI Builders week |
 | Nov 2026 | Daytona HackSprint Tokyo | Built **RoomLedger** (team of four, first names only: Carl, Kirill, Sususu, Mei); 2 hackathon-boxes; `event-link` → `#roomledger` |
@@ -199,7 +201,7 @@ A **single overlay** (`#modal` → `#modalCard` / `#modalTitle` / `#modalBody` /
 
 ## script.js — Feature Reference
 
-Data at top of file: `projects` (13), `languages` (3, with `logo` paths), `hackathons` (11), `skillData` (4 categories), `skillDefinitions` (timeline tag pills), `skillLogos`, `certs` (2).
+Data at top of file: `projects` (14), `languages` (3, with `logo` paths), `hackathons` (12), `skillData` (4 categories), `skillDefinitions` (timeline tag pills), `skillLogos`, `certs` (2).
 
 | Feature | Trigger / Location | Notes |
 |---|---|---|

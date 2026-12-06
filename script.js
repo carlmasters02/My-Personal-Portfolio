@@ -97,6 +97,13 @@ const projects = [
     link: 'https://github.com/carlmasters02/komainu'
   },
   {
+    title: 'Humagination (TUJ Fall 2026 Hackathon)',
+    term: 'AI-free learning and creation platform',
+    desc: 'Built with a team of four at TUJ\'s two-day "Anti-AI" hackathon. A learning and creative platform that runs on zero AI: a step-by-step math and code tutor that points out mistakes without giving the answer, a writing editor that records how a piece was written to prove a human made it, and a space to share art, writing, and music. Everything is plain code: solvers, hash chains, and Ed25519 digital signatures.',
+    tech: ['TypeScript', 'Next.js', 'Supabase', 'Digital Signatures'],
+    link: 'https://humagination.vercel.app/'
+  },
+  {
     title: 'Echo Chamber (GEMAI #002 Game Night)',
     term: 'platformer where you fight your past self',
     desc: 'A gravity-defying action platformer where your greatest enemy is yourself. Every successful escape is recorded, and in the next round you become your corrupted reflection, tasked with eliminating your previous self before it reaches the exit. The roles keep alternating and the recordings keep stacking, so the better you play, the more dangerous your enemy becomes. Built in Base44 and submitted to the Base44 × Nitro Game Jam.',
@@ -174,6 +181,12 @@ const hackathons = [
     desc: 'A build night about the harness around an agent rather than the model: the loop, the tools, memory, permissions, and how you check the work. Built Komainu, a security-first coding agent on OpenCode that assumes the model can be fooled by a prompt injection and puts six layers of protection around it, from an OS sandbox to a tamper-evident audit log.',
     tags: ['AI Agents', 'Agent Security', 'Sandboxing', 'Prompt Injection Defense'],
     team: 'Carl and Sususu.'
+  },
+  {
+    name: 'TUJ Fall 2026 Hackathon (Anti-AI)',
+    desc: 'TUJ\'s biggest hackathon yet, run over two days by the TUJ Computer Science Academic Society. The "Anti-AI" theme meant no AI anywhere in the backend logic, in response to the water use and carbon emissions of AI data centers. Built Humagination, a learning and creative platform that runs on zero AI: a math and code tutor that never gives the answer, a writing editor that proves a human wrote the piece, and a space to share art, writing, and music.',
+    tags: ['Anti-AI', 'EdTech', 'Content Provenance', 'Next.js'],
+    team: 'Carl Masters, Bristy Das, Rishika Bajaj, and Marquise Silva.'
   },
   {
     name: 'GEMAI #002 Game Night (Base44)',
@@ -295,7 +308,7 @@ const skillDefinitions = {
   'D3.js': 'A JavaScript library for data-driven graphics. PickYourLinux uses its force layout to draw the interactive family tree of 56 Linux distros.',
   'Linux': 'My daily environment, across Fedora, Kali, Whonix, and Tails. PickYourLinux grew out of how hard it was to choose a distro when I first switched.',
   'Wearables': 'Building for hardware worn on the body. The G2 translator targets Even Realities G2 smart glasses, showing translated text in their heads-up display.',
-  'TypeScript': 'JavaScript with static types. Komainu\'s security engine and its OpenCode plugin are written in TypeScript and type-checked against the real OpenCode plugin API.',
+  'TypeScript': 'JavaScript with static types. Komainu\'s security engine and its OpenCode plugin are written in TypeScript and type-checked against the real OpenCode plugin API, and Humagination is TypeScript from its Next.js app down to its shared math and provenance logic.',
   'Sandboxing': 'Running code where it cannot reach what it should not. Komainu runs every shell command an agent issues inside an OS sandbox (bubblewrap on Linux, Seatbelt on macOS), with credential files unreadable, writes limited to the project, and network access behind a domain allowlist.',
   'Prompt Injection Defense': 'Protecting an AI agent from instructions hidden in the content it reads, such as a poisoned README or web page. Komainu does not trust detection alone: once untrusted content enters a session, risky actions need human approval, and the sandbox limits the damage if the model is fooled anyway.',
   'Daytona': 'Disposable cloud sandboxes for running untrusted code. PatchSwarm runs real exploits inside them so they never touch the host, and RoomLedger gives each room photo its own sandbox that is destroyed afterwards.',
@@ -305,6 +318,8 @@ const skillDefinitions = {
   'Vulnerability Triage': 'Deciding which security findings actually matter. PatchSwarm triages by proof: a CVE counts as exploitable only if a real attack against the project succeeds in a sandbox.',
   'Base44': 'An AI app builder that generates a full-stack web app, from frontend to database to hosting, from a natural-language description. Echo Chamber was built and published with it.',
   'Game Development': 'Designing and building playable games. Echo Chamber turns your own past runs into the enemy, so the core challenge is balancing a mechanic that gets harder the better the player gets.',
+  'Next.js': 'A React framework for full-stack web apps. Humagination runs on the Next.js App Router, with trust-sensitive checks like certificate signing kept in server routes.',
+  'Digital Signatures': 'Cryptographic proof that data came from a specific key and was not altered. Humagination replays a piece of writing\'s hash-chained edit history on the server, then signs a human-made certificate with Ed25519 that anyone can verify.',
   'Stripe Billing':'Integrated Stripe to handle Pro subscription billing, including checkout flow and subscription state.',
   'Production Security': 'Applied production security practices across the rebuild: server-side secret handling, authenticated API routes, and least-privilege data access.'
 };
