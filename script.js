@@ -95,6 +95,13 @@ const projects = [
     desc: 'A security-first coding agent built on OpenCode. It assumes a prompt injection will eventually fool the model and puts six layers around it: an OS sandbox, a check on every command and URL, taint tracking once untrusted content enters the session, secret redaction, a vulnerability scan on every file the agent writes, and a tamper-evident audit log. It also remembers misbehaving sources across projects and checks pasted images for hidden prompt injections. In a 15-attack benchmark that assumes the model fully obeys the attacker, none succeed silently.',
     tech: ['TypeScript', 'OpenCode', 'Sandboxing', 'Neo4j'],
     link: 'https://github.com/carlmasters02/komainu'
+  },
+  {
+    title: 'Echo Chamber (GEMAI #002 Game Night)',
+    term: 'platformer where you fight your past self',
+    desc: 'A gravity-defying action platformer where your greatest enemy is yourself. Every successful escape is recorded, and in the next round you become your corrupted reflection, tasked with eliminating your previous self before it reaches the exit. The roles keep alternating and the recordings keep stacking, so the better you play, the more dangerous your enemy becomes. Built in Base44 and submitted to the Base44 × Nitro Game Jam.',
+    tech: ['Base44', 'Game Development'],
+    link: 'https://echo-chamber.base44.app/'
   }
 ];
 
@@ -167,6 +174,12 @@ const hackathons = [
     desc: 'A build night about the harness around an agent rather than the model: the loop, the tools, memory, permissions, and how you check the work. Built Komainu, a security-first coding agent on OpenCode that assumes the model can be fooled by a prompt injection and puts six layers of protection around it, from an OS sandbox to a tamper-evident audit log.',
     tags: ['AI Agents', 'Agent Security', 'Sandboxing', 'Prompt Injection Defense'],
     team: 'Carl and Sususu.'
+  },
+  {
+    name: 'GEMAI #002 Game Night (Base44)',
+    desc: 'A game-building night sponsored by Base44: 60 minutes to build a playable game, then demos and a vote, as a lead-in to the Base44 × Nitro Game Jam. Built Echo Chamber, a gravity-flipping action platformer where every escape is recorded and next round you play your corrupted reflection, hunting your previous self before it reaches the exit. Submitted to the Game Jam.',
+    tags: ['Base44', 'Game Development', 'Rapid Prototyping'],
+    team: 'Entered solo.'
   }
 ];
 
@@ -290,6 +303,8 @@ const skillDefinitions = {
   'Computer Vision': 'Getting structured information out of images. RoomLedger detects household items in room photos, draws numbered boxes around them, and estimates what each one is worth.',
   'AgentField': 'An open-source control plane for AI agents. Every step of PatchSwarm is an AgentField reasoner, so each request is routed, traced, and recorded.',
   'Vulnerability Triage': 'Deciding which security findings actually matter. PatchSwarm triages by proof: a CVE counts as exploitable only if a real attack against the project succeeds in a sandbox.',
+  'Base44': 'An AI app builder that generates a full-stack web app, from frontend to database to hosting, from a natural-language description. Echo Chamber was built and published with it.',
+  'Game Development': 'Designing and building playable games. Echo Chamber turns your own past runs into the enemy, so the core challenge is balancing a mechanic that gets harder the better the player gets.',
   'Stripe Billing':'Integrated Stripe to handle Pro subscription billing, including checkout flow and subscription state.',
   'Production Security': 'Applied production security practices across the rebuild: server-side secret handling, authenticated API routes, and least-privilege data access.'
 };
