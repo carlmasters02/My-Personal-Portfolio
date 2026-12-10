@@ -188,7 +188,7 @@ Two parts on one page.
 ### Contact (`#contact`) — `07 / contact`, "Let's Talk"
 - Lead paragraph states internship/entry-level goals (SOC analyst, pentesting, security research, cybersecurity engineering).
 - Formspree form `https://formspree.io/f/mreonwao`: Name / Email / Subject / Message (+ hidden `_subject`). Validated in JS; errors from Formspree's JSON response are surfaced verbatim in `#formStatus`.
-- Icon links: Email (`carl.masters.professional@protonmail.com`), GitHub (`carlmasters02`), LinkedIn (`carl-masters-724951297`).
+- Icon links: Email (`carlmasters.professional@tuta.com`), GitHub (`carlmasters02`), LinkedIn (`carl-masters-724951297`).
 - Tokyo clock (`#tokyo-time`): `TOKYO HH:MM:SS JST`, updated every second.
 
 ### Footer + back-to-top

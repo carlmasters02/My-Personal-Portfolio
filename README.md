@@ -96,7 +96,7 @@ This is a cybersecurity portfolio, so I try to practice what I preach:
 ## Contact
 
 - **Website:** [carlmasters.com](https://carlmasters.com)
-- **Email:** [carl.masters.professional@protonmail.com](mailto:carl.masters.professional@protonmail.com)
+- **Email:** [carlmasters.professional@tuta.com](mailto:carlmasters.professional@tuta.com)
 - **GitHub:** [@carlmasters02](https://github.com/carlmasters02)
 - **LinkedIn:** [Carl Masters](https://www.linkedin.com/in/carl-masters-724951297)
 
