@@ -84,7 +84,7 @@ Matrix hacker aesthetic — near-black background, `#00ff41` green accents, gree
 - `.hero-greeting` "Hello world. I'm"
 - `.hero-name` "CARL MASTERS" with a **text-scramble decode animation** (`data-scramble`); each letter rendered in a fixed-width cell so scrambling never reflows.
 - `.hero-typing` typing animation cycling six phrases: CYBERSECURITY STUDENT, ASPIRING CYBERSECURITY ENGINEER, INTERNATIONAL STUDENT, DATA PRIVACY ENTHUSIAST, WEB DEVELOPER, PROBLEM SOLVER.
-- `.hero-sub`: "Cybersecurity student based in Tokyo · U.S. Marine Corps veteran · 2× 1st-place hackathon winner"
+- `.hero-sub`: "Cybersecurity student based in Tokyo · U.S. Marine Corps veteran · 2× 1st-place, 1× 2nd-place hackathon winner" (keep in sync with the terminal `about` text in `script.js`)
 - Buttons: **View My Work** (filled), **Contact Me** (outline), **Open Terminal** (outline) — the last opens the terminal easter egg, also triggered by typing `hello` anywhere.
 
 ### About (`#about`) — `01 / about`, "Who Am I"
@@ -93,9 +93,9 @@ Two-column `.about-grid`. Left: bio paragraphs + three stat counters. Right: `.c
 Stats (each opens the drill-down modal). The final number is written as the `.stat-number` text in the HTML so it reads correctly without JS; `script.js` stores it as `data-target`, resets to 0, and counts up on scroll:
 | Stat | Number in HTML | Source array in script.js |
 |---|---|---|
-| Real Projects | `14` | `projects` |
+| Real Projects | `15` | `projects` |
 | Languages | `3` | `languages` |
-| Hackathons | `12` | `hackathons` |
+| Hackathons | `13` | `hackathons` |
 
 ### Skills (`#skills`) — `02 / skills`, "What I Know"
 Four `.skill-category` buttons in a 2×2 grid (one column under 900px), each opening the category → skill modal:
@@ -110,10 +110,11 @@ Four `.skill-category` buttons in a 2×2 grid (one column under 900px), each ope
 Descriptions live in the `skillData` object in `script.js` (`Languages` is derived from the `languages` array so the two never drift). Logos from `skillLogos` (icons/*.webp) only render when every skill in the category has one.
 
 ### Projects (`#projects`) — `03 / projects`, "What I've Built"
-Vertical `.timeline` of selected projects, 14 items, newest first. Subheaders (`timeline-org`) hold only the event and links; teammates and roles go in the description or hackathon-boxes, never the subheader.
+Vertical `.timeline` of selected projects, 15 items, newest first. Subheaders (`timeline-org`) hold only the event and links; teammates and roles go in the description or hackathon-boxes, never the subheader.
 
 | Date | Project | Anchor | Notes |
 |---|---|---|---|
+| December 2026 | **meritPass** (win-badge "2nd Place · Build Phase") | `#meritpass` | Product name is camel case (lowercase m); the GitHub repo is `MeritPass`. NextGen Hackacase 2026 · MeritPass repo (runs locally, not deployed, so no `is-live`) |
 | December 2026 | **Echo Chamber** (`is-live`) | `#echo-chamber` | GEMAI #002 Game Night · echo-chamber.base44.app (Base44 game, not a GitHub repo) |
 | November 2026 | **Humagination** (`is-live`) | `#humagination` | TUJ Fall 2026 Hackathon · humagination.vercel.app · tuj-hackathon-november-2026 |
 | November 2026 – Present | **Komainu** (`is-live`) | `#komainu` | Agent Harness Build Night · komainu |
@@ -131,17 +132,18 @@ Vertical `.timeline` of selected projects, 14 items, newest first. Subheaders (`
 
 Event cards link to a built project with an internal `#anchor` `event-link` (e.g. `#komainu`, `#patchswarm`, `#roomledger`, `#ai-wargame`), not to GitHub; the GitHub link lives on the project card.
 
-`is-live` marks ongoing/live projects; `.win-badge` marks 1st-place wins; `.hackathon-boxes` are the grid of info articles under a card; tag pills (`.timeline-tags span`) open a definition modal from `skillDefinitions`.
+`is-live` marks ongoing/live projects; `.win-badge` marks placements ("1st Place", "2nd Place · Build Phase"); `.hackathon-boxes` are the grid of info articles under a card; tag pills (`.timeline-tags span`) open a definition modal from `skillDefinitions`.
 
 ### Background (`#education`) — `04 / background`, "Where I've Been"
 Two subsections on one page.
 
 **Education & Career** timeline (3 items): B.S. Cybersecurity at Temple University Japan (2025–Present, `is-live`) · U.S. Marine Corps 0842 Field Artillery Radar Operator + KMI Custodian (2021–2025) · High School Diploma, Lake Minneola HS (2017–2021). Military entries link out to official references (AN/TPS-80, AN/TPQ-48, AN/TPQ-46, KMI, CMC, CMT).
 
-**Events & Competitions** timeline (23 items, newest first; same-month order is confirmed, keep it):
+**Events & Competitions** timeline (24 items, newest first; same-month order is confirmed, keep it):
 
 | Date | Event | Notes |
 |---|---|---|
+| Dec 2026 | NextGen Hackacase 2026 (2nd Place, Build Phase) | Dec 12–13, Chiyoda City; Tokyo Student Network × Deloitte Tohmatsu Venture Support; two phases, each with its own top 3: Day 1 idea phase (business case pitch), Day 2 build phase (judged on the working app). The 2nd place was in the **build phase**, not the idea phase; Case A: Beyond Borders, Japan's Workforce Transformation; team (Carl Masters, Jason Spond, Bristy Das, Snigdha; her last name isn't known, so first name only); Carl primary developer; built **meritPass**; win-badge; 3 hackathon-boxes (Team / Hosts & Partners / Sponsors); `event-link` → `#meritpass` |
 | Dec 2026 | GEMAI #002 Game Night | Build+ Ebisu; solo; built **Echo Chamber** (Base44 game, submitted to the Base44 × Nitro Game Jam, did not place, don't mention placement); `event-link` → `#echo-chamber` |
 | Nov 2026 | Managing AI Agents in the Physical World: Control, Security & Safety | JETRO roundtable; 2 hackathon-boxes (Physical AI & Robotics / Enterprise Adoption) |
 | Nov 2026 | GDG DevFest Tokyo 2026 | KITTE Marunouchi; attended Coding with AI + AI in Production tracks; 2 hackathon-boxes |
@@ -201,7 +203,7 @@ A **single overlay** (`#modal` → `#modalCard` / `#modalTitle` / `#modalBody` /
 
 ## script.js — Feature Reference
 
-Data at top of file: `projects` (14), `languages` (3, with `logo` paths), `hackathons` (12), `skillData` (4 categories), `skillDefinitions` (timeline tag pills), `skillLogos`, `certs` (2).
+Data at top of file: `projects` (15), `languages` (3, with `logo` paths), `hackathons` (13), `skillData` (4 categories), `skillDefinitions` (timeline tag pills), `skillLogos`, `certs` (2).
 
 | Feature | Trigger / Location | Notes |
 |---|---|---|

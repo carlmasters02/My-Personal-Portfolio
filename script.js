@@ -109,6 +109,13 @@ const projects = [
     desc: 'A gravity-defying action platformer where your greatest enemy is yourself. Every successful escape is recorded, and in the next round you become your corrupted reflection, tasked with eliminating your previous self before it reaches the exit. The roles keep alternating and the recordings keep stacking, so the better you play, the more dangerous your enemy becomes. Built in Base44 and submitted to the Base44 × Nitro Game Jam.',
     tech: ['Base44', 'Game Development'],
     link: 'https://echo-chamber.base44.app/'
+  },
+  {
+    title: 'meritPass (NextGen Hackacase 2026 — 2nd Place, Build Phase)',
+    term: 'skills-based hiring for intl. students',
+    desc: 'Placed 2nd in the build phase of NextGen Hackacase 2026 (Case A: Beyond Borders, Japan\'s Workforce Transformation). It turns an employer\'s job description into a short, practical assessment, flags requirements like JLPT gates or "native Japanese" wording that may screen out capable international students, and gives employers reviewable evidence of what each candidate can do. Students apply in 15 languages and keep their legal name exactly as written. AI never decides: there is no ranking and no overall score, and a person makes every call. Built in under 24 hours as the team\'s primary developer.',
+    tech: ['TypeScript', 'Next.js', 'Supabase', 'LLM APIs', 'Row-Level Security'],
+    link: 'https://github.com/carlmasters02/MeritPass'
   }
 ];
 
@@ -193,6 +200,12 @@ const hackathons = [
     desc: 'A game-building night sponsored by Base44: 60 minutes to build a playable game, then demos and a vote, as a lead-in to the Base44 × Nitro Game Jam. Built Echo Chamber, a gravity-flipping action platformer where every escape is recorded and next round you play your corrupted reflection, hunting your previous self before it reaches the exit. Submitted to the Game Jam.',
     tags: ['Base44', 'Game Development', 'Rapid Prototyping'],
     team: 'Entered solo.'
+  },
+  {
+    name: 'NextGen Hackacase 2026 — 2nd Place (Build Phase)',
+    desc: 'A two-day business case and hackathon hosted by Tokyo Student Network and Deloitte Tohmatsu Venture Support: an idea phase on day one to analyze a real business problem and pitch a solution, and a build phase on day two judged on the working application, each with its own top three finalists. On Case A, Beyond Borders: Japan\'s Workforce Transformation, we built meritPass, which turns a job description into a practical assessment and flags requirements that may screen out capable international students. Placed 2nd in the build phase.',
+    tags: ['Business Case', 'HR Tech', 'Next.js', 'ai&'],
+    team: 'Carl Masters, Jason Spond, Bristy Das, and Snigdha.'
   }
 ];
 
@@ -230,7 +243,7 @@ const skillDefinitions = {
   'HTML': 'Structured accessible, semantic web pages and applications. Strong understanding of HTML5 standards and best practices for SEO and usability.',
   'CSS': 'Styled responsive layouts with CSS, including Flexbox, Grid, and animations.',
   'Git': 'Managed source code and collaborated on projects using Git. Experienced with branching, merging, and resolving conflicts in team environments.',
-  'Supabase': 'Used Supabase as a hosted Postgres backend, covering database tables, authentication, and client-side data access.',
+  'Supabase': 'Used Supabase as a hosted Postgres backend, covering database tables, authentication, and client-side data access. meritPass runs on Supabase Postgres and Auth, with row-level security forced on every table.',
   'Responsive Design': 'Engineered mobile-first, adaptive interfaces that deliver seamless experiences across devices. Applies best practices for accessibility and performance.',
   'DOM Manipulation': 'Updating page elements with JavaScript in response to what the user does, such as the pop-ups and animations on this site.',
   'Flexbox / Grid': 'Utilized CSS Flexbox and Grid to create complex, responsive layouts that adapt to any screen size.',
@@ -299,7 +312,7 @@ const skillDefinitions = {
   'Calculus I (in progress)': 'Currently taking Calculus I, covering limits, derivatives, and an introduction to integrals.',
   'Formspree': 'A hosted form backend. The contact form on kadysenglish.com submits through Formspree, so a static HTML, CSS, and JavaScript site can take messages without a server of its own.',
   'Neo4j': 'A graph database. AI Wargame stores its simulated corporate network in Neo4j, and Komainu can sync its threat memory to it so one person\'s catch protects a whole team.',
-  'LLM APIs': 'Model APIs used to run AI agents. AI Wargame pits a DeepSeek attacker against a Kimi defender, both served through ai&\'s inference API.',
+  'LLM APIs': 'Model APIs used to run AI agents. AI Wargame pits a DeepSeek attacker against a Kimi defender, both served through ai&\'s inference API. meritPass also runs on ai&: it analyzes job requirements, generates assessments, and scores each answer in two independent passes, with every output checked against a strict schema before it is used.',
   'Vercel': 'Hosting and deployment platform behind FocusHear and NóiFlow AI.',
   'Cloudflare Workers': 'Serverless functions running on Cloudflare\'s network. Used to cache public threat-intelligence feeds for AEGIS and to run the relay that keeps the OpenAI key off the client for the G2 translator.',
   'Threat Intelligence': 'Public data on active threats: exploited vulnerabilities, ransomware activity, attack traffic, and malware infrastructure. AEGIS pulls five such feeds, including CISA\'s Known Exploited Vulnerabilities catalog.',
@@ -308,7 +321,7 @@ const skillDefinitions = {
   'D3.js': 'A JavaScript library for data-driven graphics. PickYourLinux uses its force layout to draw the interactive family tree of 56 Linux distros.',
   'Linux': 'My daily environment, across Fedora, Kali, Whonix, and Tails. PickYourLinux grew out of how hard it was to choose a distro when I first switched.',
   'Wearables': 'Building for hardware worn on the body. The G2 translator targets Even Realities G2 smart glasses, showing translated text in their heads-up display.',
-  'TypeScript': 'JavaScript with static types. Komainu\'s security engine and its OpenCode plugin are written in TypeScript and type-checked against the real OpenCode plugin API, and Humagination is TypeScript from its Next.js app down to its shared math and provenance logic.',
+  'TypeScript': 'JavaScript with static types. Komainu\'s security engine and its OpenCode plugin are written in TypeScript and type-checked against the real OpenCode plugin API, Humagination is TypeScript from its Next.js app down to its shared math and provenance logic, and meritPass uses strict TypeScript with shared Zod contracts that both its API and its AI outputs must pass.',
   'Sandboxing': 'Running code where it cannot reach what it should not. Komainu runs every shell command an agent issues inside an OS sandbox (bubblewrap on Linux, Seatbelt on macOS), with credential files unreadable, writes limited to the project, and network access behind a domain allowlist.',
   'Prompt Injection Defense': 'Protecting an AI agent from instructions hidden in the content it reads, such as a poisoned README or web page. Komainu does not trust detection alone: once untrusted content enters a session, risky actions need human approval, and the sandbox limits the damage if the model is fooled anyway.',
   'Daytona': 'Disposable cloud sandboxes for running untrusted code. PatchSwarm runs real exploits inside them so they never touch the host, and RoomLedger gives each room photo its own sandbox that is destroyed afterwards.',
@@ -318,7 +331,8 @@ const skillDefinitions = {
   'Vulnerability Triage': 'Deciding which security findings actually matter. PatchSwarm triages by proof: a CVE counts as exploitable only if a real attack against the project succeeds in a sandbox.',
   'Base44': 'An AI app builder that generates a full-stack web app, from frontend to database to hosting, from a natural-language description. Echo Chamber was built and published with it.',
   'Game Development': 'Designing and building playable games. Echo Chamber turns your own past runs into the enemy, so the core challenge is balancing a mechanic that gets harder the better the player gets.',
-  'Next.js': 'A React framework for full-stack web apps. Humagination runs on the Next.js App Router, with trust-sensitive checks like certificate signing kept in server routes.',
+  'Next.js': 'A React framework for full-stack web apps. Humagination runs on the Next.js App Router, with trust-sensitive checks like certificate signing kept in server routes. meritPass is a Next.js 16 app whose 52 API routes each validate input and check authorization before touching any data.',
+  'Row-Level Security': 'Database rules that decide which rows each user can read or change, enforced by Postgres itself rather than by app code. meritPass forces it on all 36 tables, so an employer can only ever see their own applicants even if an app route has a bug, and pgTAP tests check the rules.',
   'Digital Signatures': 'Cryptographic proof that data came from a specific key and was not altered. Humagination replays a piece of writing\'s hash-chained edit history on the server, then signs a human-made certificate with Ed25519 that anyone can verify.',
   'Stripe Billing':'Integrated Stripe to handle Pro subscription billing, including checkout flow and subscription state.',
   'Production Security': 'Applied production security practices across the rebuild: server-side secret handling, authenticated API routes, and least-privilege data access.'
@@ -1424,7 +1438,7 @@ if (cursorDot && finePointer && !reduceMotion && window.innerWidth > 1024) {
     ],
     about: [
       'Carl Masters: second-year Cybersecurity student at Temple University Japan.',
-      'U.S. Marine Corps veteran and 2x 1st-place hackathon winner.',
+      'U.S. Marine Corps veteran and 2x 1st-place, 1x 2nd-place hackathon winner.',
       'Into cybersecurity and digital privacy, AI/ML, and Linux.'
     ],
     skills: Object.entries(skillData).map(([group, items]) => `${group}: ${Object.keys(items).join(', ')}`),
