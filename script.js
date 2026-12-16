@@ -130,6 +130,7 @@ const languages = [
 
 const hackathons = [
   {
+    medal: 'gold',
     name: 'UI/UX Hackathon — 1st Place',
     desc: 'A local hackathon at Temple University Japan. Our team fixed a deliberately broken website and presented the redesign to judges, winning 1st place. No shipped product; the deliverable was the presented redesign.',
     tags: ['UI/UX Design', 'Presentation', 'Teamwork'],
@@ -142,6 +143,7 @@ const hackathons = [
     team: 'Carl Masters, Bhushith Gujjala Hari, Kseniya Chadovich, Kevin Beutler, and Fangyan Fu.'
   },
   {
+    medal: 'gold',
     name: 'SDGs to Startups Hackathon 2026 — 1st Place',
     desc: 'Built FocusHear in 48 hours, a real-time assistive communication platform giving deaf and hard-of-hearing users the ability to choose whose voice they hear in any environment. Tackled SDG 10: Reduced Inequalities. Features: Selective Listening (tap a face, hear only that person), Sign Language Bridge (ASL fingerspelling via hand tracking), and Chat Mode (voice-enrolled speaker diarization with color-coded log).',
     tags: ['Voice AI', 'Assistive Technology', 'Accessibility', 'ElevenLabs', 'Speaker Diarization', 'Sign Language Bridge'],
@@ -202,6 +204,7 @@ const hackathons = [
     team: 'Entered solo.'
   },
   {
+    medal: 'silver',
     name: 'NextGen Hackacase 2026 — 2nd Place (Build Phase)',
     desc: 'A two-day business case and hackathon hosted by Tokyo Student Network and Deloitte Tohmatsu Venture Support: an idea phase on day one to analyze a real business problem and pitch a solution, and a build phase on day two judged on the working application, each with its own top three finalists. On Case A, Beyond Borders: Japan\'s Workforce Transformation, we built meritPass, which turns a job description into a practical assessment and flags requirements that may screen out capable international students. Placed 2nd in the build phase.',
     tags: ['Business Case', 'HR Tech', 'Next.js', 'ai&'],
@@ -460,7 +463,7 @@ const Modal = (() => {
 
 /* --- Small builders shared by the modal views --- */
 
-function listButton({ logo, label, tags, onClick }) {
+function listButton({ logo, label, medal, tags, onClick }) {
   const btn = document.createElement('button');
   btn.type = 'button';
   btn.className = 'list-btn';
@@ -481,6 +484,13 @@ function listButton({ logo, label, tags, onClick }) {
   const wrap = document.createElement('span');
   const text = document.createElement('span');
   text.textContent = label;
+  if (medal) {
+    text.dataset.medal = medal;
+    const shine = document.createElement('span');
+    shine.setAttribute('aria-hidden', 'true');
+    shine.textContent = label;
+    text.appendChild(shine);
+  }
   wrap.appendChild(text);
 
   if (tags && tags.length) {
@@ -586,6 +596,7 @@ function openStatModal(type) {
       root.appendChild(listButton({
         logo:  view.logo ? view.logo(item) : null,
         label: view.label(item),
+        medal: item.medal,
         tags:  view.tags(item),
         onClick: () => detailView(root, {
           title: view.label(item),

@@ -1663,6 +1663,34 @@ body.cursor-none * { cursor: none !important; }
 .list-btn:hover .li-logo,
 .list-btn:focus-visible .li-logo { opacity: 1; transform: scale(1.08); }
 
+/* Keep the medal color visible between passes and with reduced motion. */
+.list-btn [data-medal] {
+  position: relative;
+  display: block;
+  width: fit-content;
+  font-weight: 600;
+}
+.list-btn [data-medal="gold"] { color: #efbc50; --shine: #fff7ce; }
+.list-btn [data-medal="silver"] { color: #b4c5dd; --shine: #fff; }
+.list-btn [data-medal] > span { display: none; }
+
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .list-btn [data-medal] > span {
+    display: block;
+    position: absolute;
+    inset: 0;
+    color: var(--shine);
+    pointer-events: none;
+    user-select: none;
+    animation: medal-shimmer 4.8s linear infinite;
+  }
+}
+
+@keyframes medal-shimmer {
+  0% { clip-path: polygon(-16% 0, 0 0, -4% 100%, -20% 100%); }
+  36%, 100% { clip-path: polygon(104% 0, 120% 0, 116% 100%, 100% 100%); }
+}
+
 .list-btn-tags {
   display: flex;
   flex-wrap: wrap;
