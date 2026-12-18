@@ -18,20 +18,21 @@
   <nav id="navbar" aria-label="Main">
     <div class="nav-container">
       <a href="#home" class="nav-logo" aria-label="Carl Masters home">
-        <svg width="57" height="32" viewBox="0 0 57 32" aria-hidden="true" fill="currentColor">
-          <path d="M8 3h17l-3 6H11l-4 14h12l-2 6H0zM20 29l8-26h6l3 14L49 3h7l-8 26h-7l4.5-15L34 27l-3-13-4.5 15z"/>
+        <svg width="56" height="32" viewBox="0 0 56 32" fill="none" stroke="currentColor" stroke-width="3.8" aria-hidden="true">
+          <path d="M23 7a12 12 0 1 0 0 18M28 30V3l12 17L53 3v27" stroke-linejoin="round"/>
         </svg>
       </a>
+      <p class="location">Tokyo, Japan <span id="tokyo-time"></span></p>
       <ul class="nav-links">
         <li><a href="#projects">Projects</a></li>
         <li><a href="#about">About</a></li>
         <li><a href="#education">Background</a></li>
         <li><a href="#resume">Resume</a></li>
         <li><a href="#blog">Writing</a></li>
-        <li><a href="#contact" class="nav-cta">Contact <span aria-hidden="true">↗</span></a></li>
+        <li><a href="#contact" class="nav-cta">Contact <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a></li>
       </ul>
       <button id="quickFind" class="icon-control" aria-label="Search portfolio" title="Search portfolio (Ctrl or Command + K)">
-        <svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><kbd>⌘ K</kbd>
+        <svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
       </button>
       <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
         <span></span><span></span><span></span>
@@ -42,12 +43,11 @@
     <section id="home">
       <div class="container intro">
         <div class="identity">
-          <p class="location">Tokyo, Japan <span id="tokyo-time"></span></p>
-          <h1>Carl <br>Masters<span>.</span></h1>
-          <p class="byline">Cybersecurity student at <strong>Temple University Japan</strong></p>
+          <h1>Carl <br>Masters</h1>
+          <p class="byline">Cybersecurity student <br>at Temple University Japan</p>
           <div class="actions">
-            <a href="#projects" class="btn btn-primary">Explore projects <svg viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
-            <button id="openTerminalBtn" class="btn btn-outline" type="button"><svg viewBox="0 0 24 24"><path d="m4 5 7 7-7 7m9-1h8"/></svg>Terminal</button>
+            <a href="#projects" class="work-link">Explore projects <svg viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+            <button id="openTerminalBtn" class="terminal-link" type="button"><svg viewBox="0 0 24 24"><path d="m4 5 7 7-7 7m9-1h8"/></svg>Terminal</button>
           </div>
         </div>
         <div class="scope" aria-label="Project radar">

@@ -41,23 +41,24 @@
     scope.classList.toggle('offscreen', !entry.isIntersecting);
   }).observe(scope);
 
-  // Editorial summaries and artwork are keyed to the permanent project anchors.
+  // Static drawings use the project anchor as their SVG symbol ID.
+  // The featured projects have a fourth field for their interactive renderer.
   const previews = {
     aegis: ['Security', 'Five threat intelligence feeds mapped onto a live 3D globe.', '#5ef0b2', 'globe'],
     komainu: ['Security AI', 'Six layers of protection around an AI coding agent, even when the model is fooled.', '#88b9ff', 'shield'],
     focushear: ['AI', 'Choose a speaker and follow their voice with real-time captions.', '#ffc77f', 'wave'],
-    patchswarm: ['Security AI', 'A team of agents that tests vulnerabilities and verifies fixes in a sandbox.', '#baabff', 'mesh'],
-    'ai-wargame': ['Security AI', 'Watch two AI agents compete over a simulated corporate network.', '#ff997e', 'mesh'],
-    meritpass: ['AI Web', 'Practical hiring assessments for international students in Japan.', '#b5cbed', 'document'],
-    'echo-chamber': ['Web', 'Reverse gravity and face your past self in a platform game.', '#c599ff', 'game'],
-    humagination: ['Web', 'Learn, write and prove authorship without AI.', '#efb1d8', 'document'],
-    roomledger: ['AI', 'Turn room photos into a private inventory for insurance claims.', '#ffbc86', 'cube'],
-    pickyourlinux: ['Web', 'A quiz and interactive family tree for exploring 56 Linux distributions.', '#86dda4', 'tree'],
-    'g2-translator': ['AI', 'Vietnamese-to-English captions on a pair of smart glasses.', '#8ce1ee', 'glasses'],
-    noiflow: ['AI Web', 'A teacher-controlled workspace for English classes in Vietnam.', '#7cd8ff', 'document'],
-    tabetalk: ['AI', 'Split restaurant bills by recognizing who ordered each item.', '#f5ad83', 'wave'],
-    kadysenglish: ['Web', 'My first client website, built for a freelance English teacher.', '#bbe3ff', 'browser'],
-    portfolio: ['Web', 'The design and development behind this portfolio.', '#70f0ba', 'browser']
+    patchswarm: ['Security AI', 'A team of agents that tests vulnerabilities and verifies fixes in a sandbox.', '#baabff'],
+    'ai-wargame': ['Security AI', 'Watch two AI agents compete over a simulated corporate network.', '#ff997e'],
+    meritpass: ['AI Web', 'Practical hiring assessments for international students in Japan.', '#b5cbed'],
+    'echo-chamber': ['Web', 'Reverse gravity and face your past self in a platform game.', '#c599ff'],
+    humagination: ['Web', 'Learn, write and prove authorship without AI.', '#efb1d8'],
+    roomledger: ['AI', 'Turn room photos into a private inventory for insurance claims.', '#ffbc86'],
+    pickyourlinux: ['Web', 'A quiz and interactive family tree for exploring 56 Linux distributions.', '#86dda4'],
+    'g2-translator': ['AI', 'Vietnamese-to-English captions on a pair of smart glasses.', '#8ce1ee'],
+    noiflow: ['AI Web', 'A teacher-controlled workspace for English classes in Vietnam.', '#7cd8ff'],
+    tabetalk: ['AI', 'Split restaurant bills by recognizing who ordered each item.', '#f5ad83'],
+    kadysenglish: ['Web', 'My first client website, built for a freelance English teacher.', '#bbe3ff'],
+    portfolio: ['Web', 'The design and development behind this portfolio.', '#70f0ba']
   };
   function illustration(kind) {
     const art = el('span', 'art');
@@ -81,20 +82,8 @@
         const h = 2 + Math.pow(Math.sin(x*Math.PI),1.5)*(6+50*Math.sin(11*x+k)**4)*(.4+.6*Math.sin(i*18)**2);
         return `M${34+i*3.55} ${(y-h).toFixed(1)}v${(2*h).toFixed(1)}`;
       })}"/>`);
-    } else if (kind === 'mesh' || kind === 'tree') {
-      drawing = repeat(8,i=>{
-        const x=200+110*Math.cos(Math.PI*i/4), y=100+70*Math.sin(Math.PI*i/4);
-        return `<path d="M200 100L${x} ${y}H${400-x}" opacity=".7"/>${dot(x,y,5)}`;
-      }) + dot(200,100,10);
     } else {
-      const paths = {
-        cube:'M200 24l75 38v76l-75 38-75-38V62zM125 62l75 38 75-38m-75 38v76M125 138l75-38 75 38M200 24v76',
-        document:'M146 24h79l30 30v122H146zM225 24v30h30M165 84h71m-71 17h71m-71 17h40m-40 30h21',
-        browser:'M94 39h212v122H94zM94 64h212M106 52h6m6 0h6m6 0h6m40 42-17 17 17 17m48-34 17 17-17 17m-16-42-16 51',
-        glasses:'M80 70h105v25q-2 44-54 41T80 70zm135 0h105q1 63-51 66t-54-41zM185 82q15-14 30 0M81 71l35-30h32m170 30-35-30h-32',
-        game:'M55 147h92v-18h45m34-45h50v-18h65M120 96h21v21h-21zm146-1h21v21h-21zM194 54v66m-12-12 12 12 12-12'
-      };
-      drawing = `<path d="${paths[kind]}" stroke-width="2"/>`;
+      drawing = `<use href="project-art.svg#${kind}" width="400" height="200"/>`;
     }
     art.innerHTML = `<svg viewBox="0 0 400 200" fill="none" stroke="currentColor" stroke-linejoin="round">
       <path opacity=".09" d="${repeat(20,i=>`M${10+i*20} 0v200M0 ${10+i*20}h400`)}"/>
@@ -178,7 +167,7 @@
       size:'modal-lg',
       render(root) {
         if (preview) {
-          const graphic = illustration(preview[3]);
+          const graphic = illustration(preview[3] || item.id);
           graphic.style.setProperty('--ink',preview[2]);
           root.append(graphic);
           addDemo(root,item.id,graphic);
@@ -224,16 +213,24 @@
       const copy = el('span','project-copy');
       copy.append(el('strong','',item.title),el('span','description',summary),
         el('small','',item.award || categories.split(' ').join(' / ')));
-      tile.append(illustration(kind),copy);
+      tile.append(illustration(kind || item.id),copy);
       return tile;
     }));
   }
-  for (const name of ['Featured','Security','AI','Web','Awarded','All']) {
+  const filters = ['Featured','Security','AI','Web','Awarded','All'];
+  const requested = new URLSearchParams(location.search).get('projects');
+  const initial = filters.find(name => name.toLowerCase() === requested) || 'Featured';
+  for (const name of filters) {
     const filter = button(name === 'All' ? `All ${builds.length}` : name,'',()=>{
       $$('.filters button').forEach(b=>pressed(b,b===filter));
       renderProjects(name);
+      const url = new URL(location.href);
+      if (name === 'Featured') url.searchParams.delete('projects');
+      else url.searchParams.set('projects',name.toLowerCase());
+      url.hash = 'projects';
+      history.replaceState(history.state,'',url);
     });
-    pressed(filter,name==='Featured');
+    pressed(filter,name===initial);
     $('.filters').append(filter);
   }
   const modes = $$('.layouts button');
@@ -241,7 +238,7 @@
     modes.forEach(b=>pressed(b,b===mode));
     work.classList.toggle('list',i===1);
   });
-  renderProjects('Featured');
+  renderProjects(initial);
   projectLog.hidden = true;
   $('#workbench').hidden = false;
 
@@ -314,7 +311,6 @@
   deepLink();
 
   const jump = $('#quickFind');
-  if (!/Mac|iPhone|iPad/.test(navigator.platform)) $('kbd',jump).textContent='Ctrl K';
   function search() {
     const results = [];
     for (const [label,items] of [['Project',builds], ['Event',events], ['Background',milestones]]) {
