@@ -419,6 +419,7 @@ const Modal = (() => {
 
   function open({ title = '', size = '', render }) {
     lastFocused = document.activeElement;
+    card.scrollTop = 0;
     titleEl.textContent = title;
     titleEl.hidden = !title;
     card.className = 'modal-card' + (size ? ' ' + size : '');
@@ -427,8 +428,11 @@ const Modal = (() => {
     overlay.classList.add('active');
     overlay.setAttribute('aria-hidden', 'false');
     document.body.classList.add('modal-open');
-    // Focus the close button so Escape/Tab behave predictably.
-    requestAnimationFrame(() => closeBtn.focus());
+    // Prefer the search input in the command palette.
+    const initialFocus = bodyEl.querySelector('[autofocus]') || closeBtn;
+    requestAnimationFrame(() => {
+      if (isOpen() && card.contains(initialFocus)) initialFocus.focus({preventScroll:true});
+    });
   }
 
   function close() {
@@ -652,6 +656,18 @@ $$('.skill-category').forEach(cat => {
    ============================================================= */
 document.addEventListener('click', e => {
   const tag = e.target.closest('.timeline-tags span');
+  if (tag && Modal.isOpen()) {
+    let note = $('.tag-note', Modal.bodyEl);
+    if (!note) {
+      note = document.createElement('p');
+      note.className = 'tag-note';
+      note.setAttribute('role', 'status');
+      tag.parentElement.after(note);
+    }
+    note.textContent = skillDefinitions[tag.textContent.trim()] || tag.textContent;
+    note.scrollIntoView({block: 'nearest'});
+    return;
+  }
   if (!tag) return;
   const skill = tag.textContent.trim();
   Modal.open({
@@ -667,9 +683,12 @@ document.addEventListener('click', e => {
 $$('.timeline-tags span').forEach(span => {
   span.tabIndex = 0;
   span.setAttribute('role', 'button');
-  span.addEventListener('keydown', e => {
-    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); span.click(); }
-  });
+});
+document.addEventListener('keydown', e => {
+  if (e.target.matches('.timeline-tags span') && (e.key === 'Enter' || e.key === ' ')) {
+    e.preventDefault();
+    e.target.click();
+  }
 });
 
 /* =============================================================
@@ -1439,6 +1458,8 @@ if (cursorDot && finePointer && !reduceMotion && window.innerWidth > 1024) {
 
   const COMMANDS = {
     help: [
+      'open NAME   - open a project (try open aegis)',
+      'resume      - preview my resume',
       'about       - learn about Carl Masters',
       'skills      - list technical skills',
       'projects    - list recent projects',
@@ -1523,6 +1544,8 @@ if (cursorDot && finePointer && !reduceMotion && window.innerWidth > 1024) {
     }
 
     function typeLine(text, done) {
+      if (!isOpen) return;
+      if (reduceMotion) { printLine(text); done(); return; }
       const line = printLine('');
       let i = 0;
       const tick = () => {
@@ -1534,6 +1557,7 @@ if (cursorDot && finePointer && !reduceMotion && window.innerWidth > 1024) {
     }
 
     function showPrompt() {
+      if (!isOpen) return;
       const lineEl = document.createElement('div');
       lineEl.className = 'term-input-line';
 
@@ -1583,19 +1607,31 @@ if (cursorDot && finePointer && !reduceMotion && window.innerWidth > 1024) {
 
     function handleCommand(cmd) {
       const lc = cmd.toLowerCase();
+      if (lc === 'resume' && $('.resume-details')) {
+        closeTerminal();
+        $('.resume-details').open = true;
+        $('#resume').scrollIntoView();
+        return;
+      }
+      if (lc.startsWith('open ') && $('#workbench')) {
+        const query = lc.slice(5).trim();
+        const project = $$('#projects .timeline-item').find(node =>
+          node.id === query || $('h3',node).textContent.toLowerCase() === query);
+        if (project) {
+          closeTerminal();
+          document.dispatchEvent(new CustomEvent('open-project', {detail: project.id}));
+          return;
+        }
+      }
       if (lc === 'exit') { closeTerminal(); return; }
       if (lc === 'clear') { body.replaceChildren(); setTimeout(showPrompt, 100); return; }
-      if (COMMANDS[lc]) COMMANDS[lc].forEach(printLine);
+      if (Array.isArray(COMMANDS[lc])) COMMANDS[lc].forEach(printLine);
       else if (lc.length) printLine('Unknown command: ' + cmd + '  (try "help")');
       setTimeout(showPrompt, 240);
     }
 
     const boot = [
-      '> Initializing Carl Masters OS v1.0...',
-      '> Scanning visitor...',
-      '> Identity: UNKNOWN',
-      '> Clearance level: PENDING',
-      '> Welcome, operator.',
+      '> Welcome to Carl Masters OS.',
       '> Type "help" for available commands.'
     ];
     let idx = 0;
@@ -1616,7 +1652,7 @@ if (tokyoEl) {
     const time = new Date().toLocaleTimeString('en-GB', {
       timeZone: 'Asia/Tokyo', hour: '2-digit', minute: '2-digit', second: '2-digit'
     });
-    tokyoEl.textContent = `TOKYO ${time} JST`;
+    tokyoEl.textContent = `${time} JST`;
   };
   updateTokyoTime();
   setInterval(updateTokyoTime, 1000);
@@ -1684,7 +1720,7 @@ if (tokyoEl) {
   }
 
   function renderPage(num) {
-    if (rendering || !pdfDoc) return;
+    if (rendering || !pdfDoc || canvas.closest('details:not([open])')) return;
     rendering = true;
 
     pdfDoc.getPage(num).then(page => {
@@ -1716,6 +1752,7 @@ if (tokyoEl) {
   pdfjsLib.getDocument('carl_masters_resume.pdf').promise.then(pdf => {
     pdfDoc = pdf;
     totalPages = pdf.numPages;
+    if (canvas.closest('details:not([open])')) clearTimeout(watchdog);
     renderPage(currentPage);
   }).catch(() => {
     fail('Could not load the resume. Use the download button below.');
@@ -1728,6 +1765,9 @@ if (tokyoEl) {
     if (currentPage < totalPages && !rendering) renderPage(++currentPage);
   });
 
+  canvas.closest('details')?.addEventListener('toggle', event => {
+    if (event.target.open && pdfDoc) renderPage(currentPage);
+  });
   let resizeTimer;
   window.addEventListener('resize', () => {
     clearTimeout(resizeTimer);
