@@ -2,109 +2,81 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' cdn.jsdelivr.net 'unsafe-inline'; style-src 'self' fonts.googleapis.com 'unsafe-inline'; font-src fonts.gstatic.com; connect-src https://nrwqzxxqivsknkxusdjq.supabase.co; img-src 'self' data:; frame-src 'none'; object-src 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' cdn.jsdelivr.net; style-src 'self' fonts.googleapis.com 'unsafe-inline'; font-src fonts.gstatic.com; connect-src https://nrwqzxxqivsknkxusdjq.supabase.co; img-src 'self' data:; frame-src 'none'; object-src 'none'" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Resumes and CVs: How to Write One That Works Anywhere in the World | Carl Masters</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <link rel="stylesheet" href="styles.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <style>
-    body { background: #0a0f0b; color: #e0e0e0; }
-    .article-page { max-width: 780px; margin: 0 auto; padding: 7rem 1.5rem 4rem; }
-    .article-back { display: inline-flex; align-items: center; gap: 0.5em; font-family: var(--font-mono); font-size: 0.82rem; color: #00ff41; text-decoration: none; letter-spacing: 0.06em; margin-bottom: 2.5rem; transition: opacity 0.2s; }
-    .article-back:hover { opacity: 0.7; }
-    .article-tag { display: inline-block; background: rgba(0,255,65,0.12); color: #00ff41; border: 1px solid rgba(0,255,65,0.4); border-radius: 999px; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.22em 0.85em; margin-bottom: 1.2rem; }
-    .article-title { font-size: clamp(1.7rem, 4vw, 2.5rem); font-weight: 700; color: #ffffff; line-height: 1.25; margin-bottom: 0.75rem; border-bottom: 4px solid #00ff41; display: inline-block; padding-bottom: 0.1em; }
-    .article-date { font-family: var(--font-mono); font-size: 0.78rem; color: #00cc33; letter-spacing: 0.06em; margin: 1.2rem 0 2.2rem; display: block; }
-    .article-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-bottom: 1.2rem; }
-    .article-meta .article-tag { margin-bottom: 0; }
-    .article-readtime { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: #8fa398; }
-    .article-body h2 { font-size: 1.25rem; font-weight: 700; color: #00ff41; margin: 2.2rem 0 0.7rem; font-family: var(--font-mono); letter-spacing: 0.04em; text-transform: uppercase; }
-    .article-body p { color: rgba(255,255,255,0.82); line-height: 1.8; margin-bottom: 1.2rem; font-size: 1.02rem; }
-    .article-body ul { color: rgba(255,255,255,0.82); line-height: 1.8; margin: 0 0 1.2rem 1.5rem; font-size: 1.02rem; }
-    .article-body ul li { margin-bottom: 0.45rem; }
-    .article-body strong { color: #ffffff; }
-    .article-body a { text-decoration: underline; text-underline-offset: 3px; }
-    @media (max-width: 900px) {
-      .article-page { padding: 6rem 1.5rem 3.5rem; }
-    }
-    @media (max-width: 720px) {
-      .article-page { padding: 5.5rem 1.25rem 3rem; }
-    }
-    @media (max-width: 480px) {
-      .article-page { padding: 5rem 1rem 2.5rem; }
-      .article-body p, .article-body ul { font-size: 0.95rem; }
-      .article-body ul { margin-left: 1.1rem; }
-      .article-body h2 { font-size: 1.05rem; }
-      .article-back { font-size: 0.78rem; }
-    }
-    @media (max-width: 360px) {
-      .article-page { padding: 4.5rem 0.8rem 2rem; }
-      .article-body p, .article-body ul { font-size: 0.9rem; }
-      .article-body ul { margin-left: 0.9rem; }
-    }
-    /* ── Comments section ── */
-    .comments-section { margin-top: 4rem; }
-    .comment-card { background: #0b1a0e; border: 1px solid rgba(0,255,65,0.18); border-radius: 0.8rem; padding: 1.2rem 1.4rem; margin-bottom: 0.85rem; }
-    .comment-author { font-family: var(--font-mono); font-size: 0.88rem; color: #00ff41; font-weight: 600; margin-bottom: 0.2rem; }
-    .comment-date { font-family: var(--font-mono); font-size: 0.7rem; color: rgba(0,204,51,0.5); margin-bottom: 0.55rem; }
-    .comment-message { color: rgba(255,255,255,0.85); font-size: 0.97rem; line-height: 1.7; white-space: pre-wrap; word-break: break-word; }
-    .comments-empty, .comments-loading { font-family: var(--font-mono); font-size: 0.8rem; color: rgba(0,204,51,0.45); margin-bottom: 1.5rem; }
-    .comment-form-wrap { margin-top: 2rem; background: #0b1a0e; border: 1px solid rgba(0,255,65,0.18); border-radius: 0.8rem; padding: 1.6rem 1.6rem 1.4rem; }
-    .comments-heading { font-family: var(--font-mono); font-size: 0.78rem; color: #00ff41; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1.3rem; }
-    .comment-form-label { font-family: var(--font-mono); font-size: 0.72rem; color: #00cc33; text-transform: uppercase; letter-spacing: 0.08em; display: block; margin-bottom: 0.4rem; }
-    .comment-form-input, .comment-form-textarea { width: 100%; background: #060e07; border: 1px solid rgba(0,255,65,0.2); border-radius: 0.4rem; padding: 0.65rem 0.85rem; color: #e0e0e0; font-family: var(--font-mono); font-size: 0.88rem; margin-bottom: 1rem; box-sizing: border-box; transition: border-color 0.2s; }
-    .comment-form-input:focus, .comment-form-textarea:focus { outline: none; border-color: rgba(0,255,65,0.55); }
-    .comment-form-textarea { resize: vertical; min-height: 90px; }
-    .comment-form-error { color: #ff6b35; font-family: var(--font-mono); font-size: 0.78rem; margin-bottom: 0.7rem; }
-    .comment-submit-btn { background: transparent; border: 1.5px solid #00ff41; color: #00ff41; font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.6rem 1.6rem; border-radius: 0.35rem; cursor: pointer; transition: background 0.2s, color 0.2s; }
-    .comment-submit-btn:hover:not(:disabled) { background: rgba(0,255,65,0.1); }
-    .comment-submit-btn:disabled { opacity: 0.5; cursor: not-allowed; }
-  </style>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.108.2/dist/umd/supabase.min.js" integrity="sha384-JWEyvHh+lRf0sN/WWY+QTQwX+CyWqmNg4tkc8GQzAMEtR2wGNrCJlvnu1lHD1kDm" crossorigin="anonymous"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="portfolio.css" />
+  <link rel="stylesheet" href="reader.css" />
+  <script defer src="script.js"></script>
+  <script defer src="reader.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.108.2/dist/umd/supabase.min.js" integrity="sha384-JWEyvHh+lRf0sN/WWY+QTQwX+CyWqmNg4tkc8GQzAMEtR2wGNrCJlvnu1lHD1kDm" crossorigin="anonymous"></script>
+  <script defer src="comments.js"></script>
 </head>
 <body>
-  <div id="custom-cursor"></div>
-  <canvas id="matrix-canvas"></canvas>
-  <nav id="navbar">
+  <div id="scrollProgress" aria-hidden="true"></div>
+  <nav id="navbar" aria-label="Main">
     <div class="nav-container">
-      <a href="index.html" class="nav-logo" aria-label="Home">
-        <span class="logo-cm">
-          <span class="logo-cm-text">CM</span><span class="logo-cursor" aria-hidden="true"></span>
-        </span>
+      <a href="index.html#home" class="nav-logo" aria-label="Carl Masters home">
+        <svg width="56" height="32" viewBox="0 0 56 32" fill="none" stroke="currentColor" stroke-width="3.8" aria-hidden="true">
+          <path d="M23 7a12 12 0 1 0 0 18M28 30V3l12 17L53 3v27" stroke-linejoin="round"/>
+        </svg>
       </a>
+      <p class="location">Tokyo, Japan <span id="tokyo-time"></span></p>
       <ul class="nav-links">
-        <li><a href="index.html#about">About</a></li>
-        <li><a href="index.html#skills">Skills</a></li>
         <li><a href="index.html#projects">Projects</a></li>
+        <li><a href="index.html#about">About</a></li>
         <li><a href="index.html#education">Background</a></li>
         <li><a href="index.html#resume">Resume</a></li>
-        <li><a href="index.html#blog">Blog</a></li>
-        <li><a href="index.html#contact" class="nav-cta">Contact</a></li>
+        <li><a href="index.html#blog" class="active" aria-current="page">Writing</a></li>
+        <li><a href="index.html#contact" class="nav-cta">Contact <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a></li>
       </ul>
-      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <button id="quickFind" class="icon-control" aria-label="Search this article and portfolio" title="Search this article and portfolio (Ctrl or Command + K)">
+        <svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+      </button>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
     </div>
   </nav>
-
   <main class="article-page">
-    <a href="index.html#blog" class="article-back">&#8592; Back to Blog</a>
-    <div class="article-meta">
-      <span class="article-tag">Career Advice</span>
-      <span class="article-readtime">29 min read</span>
-      <time class="article-readtime article-updated" datetime="2026-10-24">Updated Oct 24, 2026</time>
-    </div>
-    <h1 class="article-title">Resumes and CVs: How to Write One That Works Anywhere in the World</h1>
-
-    <div class="article-body">
+    <article>
+      <header class="story-header">
+        <div class="container story-intro">
+          <div>
+            <a class="article-back" href="index.html#blog"><span aria-hidden="true">←</span> All writing</a>
+            <h1 class="article-title">Resumes and CVs: How to Write One That Works Anywhere in the World</h1>
+            <div class="article-meta">
+              <span class="article-tag">Career Advice</span>
+              <span class="article-readtime">29 min read</span>
+              <time class="article-readtime article-updated" datetime="2026-10-24">Updated Oct 24, 2026</time>
+            </div>
+          </div>
+          <svg class="cover" viewBox="0 0 320 260" aria-hidden="true" fill="none" stroke="currentColor">
+            <use href="article-art.svg#article-resume"/>
+          </svg>
+        </div>
+      </header>
+      <div class="container reading-layout">
+        <nav class="contents" aria-label="Article sections" hidden>
+          <button type="button" id="contents-toggle" aria-controls="chapters" aria-expanded="false">
+            <svg width="18" height="18" viewBox="0 0 18 18" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 4h3m3 0h10M1 9h3m3 0h10M1 14h3m3 0h10"/></svg>
+            <span>On this page</span>
+          </button>
+          <p>On this page</p>
+          <div id="chapters"></div>
+        </nav>
+        <div class="reading-column">
+          <div class="article-body" id="introduction">
       <p>A resume is not a list of jobs. It is a marketing document, and its sole purpose is to get you an interview. That reframe matters more than any formatting tip or template recommendation, because once you understand that your resume is a sales argument rather than a biographical record, every decision you make about what to include, how to phrase it, and how to present it becomes sharper and more deliberate.</p>
 
       <p>Most resumes fail not because the person behind them lacks qualifications. They fail because the document itself fails to communicate value clearly, efficiently, and in the language the reader is looking for. The candidate is perfectly capable. The resume just does not make that case. This guide covers everything from the foundational mechanics of how resumes are evaluated, to advanced techniques used by candidates who consistently land interviews at the most competitive organizations in the world. It also covers two things many resume guides overlook: the difference between a resume and a CV, and the fact that conventions vary dramatically by country, so submitting the wrong format can disqualify an otherwise strong candidate before a human even reads the first line.</p>
 
-      <h2>Resume or CV? Know Which One You Need</h2>
+      <h2 id="resume-or-cv-know-which-one-you-need">Resume or CV? Know Which One You Need</h2>
 
       <p>The words resume and CV, short for curriculum vitae, are often used interchangeably, but what they mean depends on where you are applying. In the United States and Canada, a resume is a short, targeted document of one or two pages used for almost every job, while a CV is something different: a complete record of an academic career, used when applying for faculty, research, postdoctoral, and some medical and scientific positions. An academic CV has no length limit, grows throughout your career, and commonly runs to several pages or more.</p>
 
@@ -114,7 +86,7 @@
 
       <p>Most of this article focuses on the resume, and the same principles apply to a non-academic CV anywhere in the world. A later section covers how to write a strong academic CV, which follows different rules.</p>
 
-      <h2>Understanding What Recruiters Actually Do</h2>
+      <h2 id="understanding-what-recruiters-actually-do">Understanding What Recruiters Actually Do</h2>
 
       <p>Before writing a single word of your resume, you need to understand the environment it will enter. At most large organizations, your resume does not go directly to a human being. It is first stored and processed by an Applicant Tracking System, universally abbreviated as ATS. An ATS is software that parses the text of your resume into a candidate profile, lets recruiters search and sort applicants by keywords and qualifications, and asks screening questions before any recruiter or hiring manager reads your document.</p>
 
@@ -124,7 +96,7 @@
 
       <p>The first goal of your resume is to be read correctly by the software. The second goal is to impress the human recruiter. In a well-known eye-tracking study published in 2018, the job site Ladders found that recruiters spent an average of about 7.4 seconds on their initial scan of a resume before deciding whether to keep reading. In those first seconds, a recruiter is scanning for a small number of signals: a job title or role that matches what they are hiring for, recognizable company names or institutions, evidence of relevant skills, and formatting clean enough to read at a glance. If those signals are present and easy to find, the resume gets a longer read. If they are buried or absent, it does not.</p>
 
-      <h2>The Universal Principles of a Strong Resume</h2>
+      <h2 id="the-universal-principles-of-a-strong-resume">The Universal Principles of a Strong Resume</h2>
 
       <p>Certain principles apply regardless of the country you are applying in or the industry you are targeting. The most important is length. One page is the standard starting point for students, recent graduates, and early-career candidates, and two pages is appropriate once you have enough relevant experience to fill them with substance. A one-page resume demonstrates that you can prioritize, edit, and communicate concisely, which are themselves professional skills. That said, the one-page rule is not as absolute as it is often presented. In a 2018 study by the resume company ResumeGo, in which 482 recruiters and hiring managers screened resumes in a simulated hiring exercise, two-page resumes were chosen about 2.3 times as often as one-page resumes overall, and even for entry-level roles they were preferred. The lesson is not to pad your resume to reach a second page, but that a second page filled with relevant, quantified achievements is not a liability. A second page filled with filler is. Academic CVs, covered later, follow entirely different length rules.</p>
 
@@ -134,7 +106,7 @@
 
       <p>Margins should sit between 0.5 and 1 inch on all sides. Tighter margins can create more usable space, but going below half an inch makes a page feel cramped. For file format, always submit a PDF unless the application specifically requests a Word document. PDFs preserve your formatting exactly as you designed it across every device and operating system. Make sure it is a text-based PDF exported from your word processor, not a scan or a photo of a printed page, because software cannot read text that is stored as an image. Word documents render differently depending on the software version and system, and a carefully formatted resume can look disordered on the recruiter's screen.</p>
 
-      <h2>The Power of Action Verbs and Quantification</h2>
+      <h2 id="the-power-of-action-verbs-and-quantification">The Power of Action Verbs and Quantification</h2>
 
       <p>Weak, passive language is one of the most common failures on otherwise strong resumes. Phrases like "was responsible for," "helped with," "assisted in," and "worked on" communicate almost nothing. They describe proximity to work rather than ownership of it. Every bullet point on your resume should begin with a strong past-tense action verb that immediately positions you as the agent of the action, not a bystander to it.</p>
 
@@ -153,7 +125,7 @@
 
       <p>Many candidates dismiss quantification because they feel their work is hard to measure. This is almost never true. Academic projects can reference the number of users who tested the product, the size of the dataset, the performance improvement measured in milliseconds, or the grade received. Volunteer roles can reference the number of people served, the funds raised, the hours contributed, or the team size coordinated. Internships can reference the number of clients, the scale of the codebase in lines or files, the number of tickets resolved, or the percentage improvement in a measurable outcome. If you do not have an exact number, a reasonable estimate with appropriate framing is still more compelling than no number at all.</p>
 
-      <h2>The Anatomy of an International Standard Resume</h2>
+      <h2 id="the-anatomy-of-an-international-standard-resume">The Anatomy of an International Standard Resume</h2>
 
       <p><strong>The Header</strong> is the first thing a reader sees and should contain exactly what is needed, nothing more. Your name as you use it professionally, prominently sized; it does not have to be your full legal name. A professional email address, which means no nicknames, no random numbers, and no addresses from services that signal personal rather than professional use. Your phone number, including country code if applying internationally. A LinkedIn profile URL, ideally customized to your name rather than the default string of characters. A portfolio URL or GitHub profile if relevant to the role. Your city and country of residence, but not your full street address, which is unnecessary and a privacy exposure. If you are applying from abroad or need a visa, a short line stating your work authorization, such as "Authorized to work in the UK" or "Will require visa sponsorship," saves a recruiter from guessing and can keep you from being screened out by a knockout question. In the United States, Canada, the United Kingdom, Ireland, Australia, and New Zealand, do not include a photo, date of birth, marital status, nationality, or any other personal information beyond the above; as the section on international standards explains, some other countries expect more. These inclusions can introduce bias and in some jurisdictions are actively discouraged or legally sensitive.</p>
 
@@ -167,7 +139,7 @@
 
       <p><strong>Certifications and Awards</strong> should be listed with the full name of the credential, the issuing organization, and the date of completion or expiry if relevant. Do not list expired certifications unless the renewal is in progress. Awards from reputable institutions, competitions, or employers add credibility and should be included with enough context for a reader unfamiliar with the awarding body to understand its significance.</p>
 
-      <h2>Writing a Strong Academic CV</h2>
+      <h2 id="writing-a-strong-academic-cv">Writing a Strong Academic CV</h2>
 
       <p>An academic CV follows different rules from a resume. Its job is not to persuade in seven seconds but to give a hiring committee a complete, accurate record of your scholarly work that they will read carefully, often more than once. There is no page limit, and padding is still a mistake, but completeness matters far more than brevity. A graduate student's CV might run two or three pages, while an established researcher's can run to twenty or more.</p>
 
@@ -189,7 +161,7 @@
 
       <p>An academic CV is tailored by emphasis rather than by rewriting. For a teaching-focused institution, move teaching experience higher. For a research university, lead with publications and funding. Keep a master version and update it every time you submit a paper, give a talk, or receive an award, because rebuilding years of citations from memory is far harder than adding them one at a time. In the United States and Canada, the same rule about photos and personal details applies to academic CVs as to resumes: leave them out.</p>
 
-      <h2>Cultural Differences in Resume Standards Around the World</h2>
+      <h2 id="cultural-differences-in-resume-standards-around-the-world">Cultural Differences in Resume Standards Around the World</h2>
 
       <p>Resume conventions are not universal. Submitting a document formatted for one country into a hiring process designed for another is a surprisingly common and avoidable error that signals cultural unfamiliarity to the reader before they reach your qualifications.</p>
 
@@ -211,7 +183,7 @@
 
       <p>The takeaway is consistent: research the specific country, industry, and company before submitting any application. Never assume the format that worked in one market will work in another. When in doubt, look at LinkedIn profiles of professionals in your target country and role to get a sense of local norms, and consult country-specific career resources.</p>
 
-      <h2>Tailoring Your Resume for Every Application</h2>
+      <h2 id="tailoring-your-resume-for-every-application">Tailoring Your Resume for Every Application</h2>
 
       <p>Sending an identical resume to every job posting is one of the most common and costly mistakes in the application process. Job descriptions are not just announcements of an opening; they are detailed briefs on what the organization values, what problems they need solved, and what language their team uses internally. A tailored resume speaks that language back to them.</p>
 
@@ -221,7 +193,7 @@
 
       <p>This process need not take hours per application. With a well-maintained master resume, ten to fifteen minutes of focused tailoring covers most situations. Identify the three to five most important requirements in the posting, confirm those are prominently represented in your resume, swap in the relevant terminology, and update the summary. The return on that investment in terms of interview rate is substantial.</p>
 
-      <h2>Resumes in the Age of AI</h2>
+      <h2 id="resumes-in-the-age-of-ai">Resumes in the Age of AI</h2>
 
       <p>AI writing tools have changed the job market on both sides of the hiring desk. Because tools like ChatGPT make it possible to generate and submit applications in minutes, employers are receiving more of them than ever. In mid-2025, LinkedIn was reported to be receiving around 11,000 job applications every minute, roughly 45 percent more than a year earlier, and recruiters describe single postings drawing hundreds of applicants within a day. The result is that a generic resume is easier to produce than ever and harder to get noticed with than ever.</p>
 
@@ -231,7 +203,7 @@
 
       <p>Used well, AI is a genuinely useful assistant. It can help you turn a rough description of a project into a tighter bullet point, suggest stronger verbs, spot gaps between your resume and a job description, and check your grammar. The rules are simple. Start from your own real experience rather than asking AI to write a resume from nothing. Edit everything it produces until it sounds like you. Never let it invent numbers, skills, or responsibilities, because every line on your resume is something you may have to explain in an interview. And never paste confidential information from a current or former employer into an AI tool.</p>
 
-      <h2>Advanced Techniques That Separate Good Resumes from Great Ones</h2>
+      <h2 id="advanced-techniques-that-separate-good-resumes-from-great-ones">Advanced Techniques That Separate Good Resumes from Great Ones</h2>
 
       <p>A resume headline is a brief, powerful phrase placed directly beneath your name, functioning as an immediate professional positioning statement before the reader reaches your summary or experience. Where a weak headline might say "Computer Science Student," a strong one says "Full-Stack Engineer Specializing in Scalable Web Applications" or "Data Analyst with Expertise in Python, SQL, and Business Intelligence." A strong headline primes the reader to interpret everything that follows through the lens of a credible professional identity rather than a job seeker.</p>
 
@@ -247,7 +219,7 @@
 
       <p>Plain word processors handle resume creation perfectly well, and the free resume templates in Microsoft Word and Google Docs are a good starting point as long as you choose a simple single-column design. Computer science students often use LaTeX, a typesetting system, through the free online editor Overleaf, where clean, ATS-friendly resume templates are widely shared. Dedicated resume building tools can speed up the formatting process further. Resume.io is designed specifically for ATS-compatible resume layouts, offering clean professional templates that maintain proper parsing structure throughout. Be aware that many resume builders, Resume.io included, advertise a cheap trial that automatically renews into a recurring subscription, so read the pricing terms before entering payment details and cancel once you have downloaded your file. Canva takes a more design-focused approach and works well for industries where visual presentation carries more weight, such as design, marketing, and creative fields; however, Canva resumes should be used with caution for roles where ATS parsing is critical, as heavily designed templates can cause the same parsing failures described earlier in this guide. Jobscan, already covered above, completes a practical toolkit: build with a clean template, verify compatibility with Jobscan before each submission.</p>
 
-      <h2>Common Mistakes That Kill Otherwise Strong Resumes</h2>
+      <h2 id="common-mistakes-that-kill-otherwise-strong-resumes">Common Mistakes That Kill Otherwise Strong Resumes</h2>
 
       <p>An unprofessional email address is one of the first things a recruiter notices and one of the easiest problems to fix. An address containing a nickname, a birth year, a random string of numbers, or an outdated service creates a poor first impression before the reader has processed a single line of your experience. Create a professional address using your name and use it exclusively for applications.</p>
 
@@ -269,126 +241,64 @@
 
       <p>Before you submit, run through a final check of the small details that are easy to overlook. Name the file clearly, for example FirstName-LastName-Resume.pdf, rather than resume_final_v3.pdf. Open the PDF and click every link to make sure each one works and leads where it should. Make sure your LinkedIn profile matches your resume, since recruiters often check it and inconsistent dates or job titles raise questions. Confirm that the dates, titles, and company names are consistent everywhere they appear. And read the job posting one last time to make sure you have answered every question it asks and included any documents it requests.</p>
 
-      <h2>Watch Out for Fake Job Offers</h2>
+      <h2 id="watch-out-for-fake-job-offers">Watch Out for Fake Job Offers</h2>
 
       <p>Job seekers are a favorite target for scammers, because they are actively waiting to hear back and are expected to share personal information. According to the US Federal Trade Commission, reports of job scams nearly tripled between 2020 and 2024, reaching more than 100,000 a year, with reported losses of more than 500 million dollars. A fast-growing variety is the task scam, in which a stranger offers easy online work, such as rating products or liking videos, shows fake earnings on a dashboard, and then asks you to deposit your own money to unlock your pay. That money is never seen again.</p>
 
       <p>The warning signs are consistent. Be suspicious of a recruiter who contacts you out of nowhere by text or WhatsApp, offers a job without a real interview, or conducts the entire process through chat. Never pay for training, equipment, or a background check to get a job, and never deposit a check from a new employer and send part of the money back, which is a classic scam. Be wary of pay that seems far too high for the work described, and of requests for your Social Security number, bank details, or a copy of your passport before you have a signed offer from a company you have verified independently. When in doubt, look up the company yourself and contact it through its official website. Many of the same tactics used in these scams are covered in more depth in <a href="article-cybersecurity.html">Everyday Cybersecurity Habits That Actually Matter</a>.</p>
 
-      <h2>Closing Thoughts</h2>
+      <h2 id="closing-thoughts">Closing Thoughts</h2>
 
       <p>Your resume is the single most important career document you will ever create. Not because it is permanent, but because it is the first argument you make on your own behalf in every professional opportunity you pursue. Treat it accordingly. Not as a chore to get through before applying, but as a living document that deserves genuine craft, regular updating, and iterative improvement with every new experience you accumulate and every piece of feedback you receive.</p>
 
       <p>Treat resume maintenance as a regular habit rather than a one-time task. Set a reminder to review and update it every six months, and revisit it immediately after completing a significant project, earning a certification, or finishing a role. Keeping it current means you are never caught scrambling to reconstruct the details of past experience when an opportunity appears unexpectedly, and the document is ready to deploy at any moment without a last-minute rush to fill in gaps from memory.</p>
 
       <p>The goal is not perfection. It is clarity. A resume that clearly communicates who you are, what you have accomplished, and what value you bring to an organization, in a format that both software and humans can read efficiently, will consistently outperform a more impressive candidate whose document fails to make that case. Build that document. Revise it constantly. Tailor it deliberately. The interview is earned before you walk through the door.</p>
-    </div>
-
-    <section class="comments-section">
-      <div id="comments-list"><p class="comments-loading">Loading comments...</p></div>
-      <div class="comment-form-wrap">
-        <p class="comments-heading">LEAVE A COMMENT</p>
-        <form id="comment-form" novalidate>
-          <label class="comment-form-label" for="comment-name">Name</label>
-          <input class="comment-form-input" type="text" id="comment-name" placeholder="Your name" autocomplete="name" required />
-          <label class="comment-form-label" for="comment-message">Message</label>
-          <textarea class="comment-form-textarea" id="comment-message" placeholder="Your message..." rows="4" required></textarea>
-          <p class="comment-form-error" id="comment-form-error" style="display:none;"></p>
-          <input type="text" id="comment-hp" name="website" autocomplete="off" tabindex="-1" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0;width:0;border:0;padding:0;" />
-          <button class="comment-submit-btn" type="submit" id="comment-submit-btn">POST COMMENT</button>
-        </form>
+          </div>
+          <a class="next-story" href="article-privacy.html">
+            <span>Read next <span aria-hidden="true">↗</span></span>
+            <strong>The Privacy Stack: Open Source and Encrypted Alternatives for Every App You Use</strong>
+          </a>
+          <section class="comments-section" id="comments" data-post="article-resume">
+            <h2>Comments</h2>
+            <div aria-live="polite" id="comments-list"><p class="comments-loading">Loading comments...</p></div>
+            <div class="comment-form-wrap">
+              <p class="comments-heading">Leave a comment</p>
+              <form id="comment-form" novalidate>
+                <label class="comment-form-label" for="comment-name">Name</label>
+                <input class="comment-form-input" type="text" id="comment-name" placeholder="Your name" autocomplete="name" required />
+                <label class="comment-form-label" for="comment-message">Message</label>
+                <textarea class="comment-form-textarea" id="comment-message" placeholder="Your message…" rows="4" required></textarea>
+                <p class="comment-form-error" role="alert" id="comment-form-error" style="display:none;"></p>
+                <input type="text" id="comment-hp" name="website" autocomplete="off" tabindex="-1" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0;width:0;border:0;padding:0;" />
+                <button class="comment-submit-btn" type="submit" id="comment-submit-btn" disabled>Post comment</button>
+              </form>
+            </div>
+          </section>
+        </div>
       </div>
-    </section>
-    <script>
-    (function () {
-      var SUPABASE_URL     = 'https://nrwqzxxqivsknkxusdjq.supabase.co';
-      var SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5yd3F6eHhxaXZza25reHVzZGpxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU4NzQzNDEsImV4cCI6MjA5MTQ1MDM0MX0.XIsvFBQ1MfP2RtVZEJ7V8puD0-willRK1MoigskOLkU';
-      var POST_SLUG        = 'article-resume';
-
-      var listEl = document.getElementById('comments-list');
-      var form   = document.getElementById('comment-form');
-      var nameEl = document.getElementById('comment-name');
-      var msgEl  = document.getElementById('comment-message');
-      var errEl  = document.getElementById('comment-form-error');
-      var btn    = document.getElementById('comment-submit-btn');
-
-      // Guard: verify Supabase CDN loaded before doing anything
-      if (typeof window.supabase === 'undefined') {
-        console.error('[Comments] Supabase CDN failed to load. window.supabase is undefined.');
-        listEl.innerHTML = '<p class="comments-empty">Could not initialize comments. Please refresh the page.</p>';
-        return;
-      }
-
-      var client = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-      console.log('[Comments] Supabase client initialized for slug:', POST_SLUG);
-
-      function esc(s) {
-        return String(s)
-          .replace(/&/g, '&amp;').replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-      }
-
-      async function load() {
-        listEl.innerHTML = '<p class="comments-loading">Loading comments...</p>';
-        var res = await client
-          .from('comments')
-          .select('id,name,message,created_at')
-          .eq('post_slug', POST_SLUG)
-          .order('created_at', { ascending: true });
-        if (res.error) {
-          console.error('[Comments] fetch error:', res.error);
-          listEl.innerHTML = '<p class="comments-empty">Could not load comments. Please refresh the page.</p>';
-          return;
-        }
-        console.log('[Comments] fetched', res.data ? res.data.length : 0, 'comments');
-        if (!res.data || res.data.length === 0) {
-          listEl.innerHTML = '<p class="comments-empty">No comments yet. Be the first to leave one.</p>';
-          return;
-        }
-        listEl.innerHTML = res.data.map(function (c) {
-          var d  = new Date(c.created_at);
-          var ds = d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })
-                 + ' \u00b7 '
-                 + d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
-          return '<div class="comment-card">'
-            + '<div class="comment-author">' + esc(c.name) + '</div>'
-            + '<div class="comment-date">' + ds + '</div>'
-            + '<div class="comment-message">' + esc(c.message) + '</div>'
-            + '</div>';
-        }).join('');
-      }
-
-      form.addEventListener('submit', async function (e) {
-        e.preventDefault();
-        errEl.style.display = 'none';
-        var name = nameEl.value.trim();
-        var msg  = msgEl.value.trim();
-        if (!name || !msg) return;
-        var hp = document.getElementById('comment-hp');
-        if (hp && hp.value.length > 0) return;
-        btn.disabled = true;
-        btn.textContent = 'POSTING\u2026';
-        var res = await client
-          .from('comments')
-          .insert([{ post_slug: POST_SLUG, name: name, message: msg }]);
-        btn.disabled = false;
-        btn.textContent = 'POST COMMENT';
-        if (res.error) {
-          console.error('[Comments] insert error:', res.error);
-          errEl.textContent = 'Comment could not be posted. Please try again.';
-          errEl.style.display = 'block';
-          return;
-        }
-        nameEl.value = '';
-        msgEl.value  = '';
-        await load();
-      });
-
-      load();
-    })();
-    </script>
+    </article>
   </main>
 
-  <script src="script.js"></script>
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <p>Designed &amp; Built by <span class="accent">Carl Masters</span></p>
+      <p class="footer-sub">© 2026 &mdash; All rights reserved</p>
+    </div>
+  </footer>
+
+  <!-- Back to top -->
+  <button id="backToTopBtn" aria-label="Back to top">↑</button>
+
+  <!-- ===== UNIFIED MODAL ===== -->
+  <div class="modal-overlay" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal-card" id="modalCard">
+      <button class="modal-close" id="modalClose" aria-label="Close">&times;</button>
+      <h3 class="modal-title" id="modalTitle"></h3>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
 </body>
 </html>

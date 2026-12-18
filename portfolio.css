@@ -1,4 +1,4 @@
-/* Homepage only. The article reader keeps its original typography and layout. */
+/* Shared palette, masthead and controls, followed by portfolio sections. */
 :root {
   --bg:#070b0d; --surface:#0d1417; --panel:#10191c; --heading:#f2f6f6;
   --text:#d5dfe1; --muted:#a2b1b6; --faint:#83969c; --green:#5af4ac;

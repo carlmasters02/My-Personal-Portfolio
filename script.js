@@ -411,7 +411,6 @@ const Modal = (() => {
   const titleEl   = $('#modalTitle');
   const bodyEl    = $('#modalBody');
   const closeBtn  = $('#modalClose');
-  // Article pages share this script but have no modal markup.
   if (!overlay) return { open() {}, close() {}, isOpen: () => false };
 
   let lastFocused = null;
@@ -1842,5 +1841,66 @@ if (form) {
       submitBtn.textContent = 'Send Message';
       submitBtn.disabled = false;
     }
+  });
+}
+
+// Keyboard and pointer navigation for the homepage and article reader.
+function setupQuickFind(title, placeholder, catalogForPage) {
+  const jump = $('#quickFind');
+  function search() {
+    const {sections, results} = catalogForPage();
+    Modal.open({title,render(root) {
+      const input = document.createElement('input');
+      input.className = 'find';
+      input.type = 'search';
+      input.autofocus = true;
+      input.placeholder = placeholder;
+      input.setAttribute('aria-label',title);
+      const matches = document.createElement('div');
+      matches.className = 'matches';
+      root.append(input,matches);
+      let index = 0;
+      const select = (n) => {
+        const buttons = $$('button',matches);
+        if (!buttons.length) return;
+        index = (n+buttons.length)%buttons.length;
+        buttons.forEach((b,i)=>b.classList.toggle('selected',i===index));
+        buttons[index].scrollIntoView({block:'nearest',behavior:'instant'});
+      };
+      const update = () => {
+        const q=input.value.trim().toLowerCase();
+        const catalog = q ? [...sections,...results] : sections;
+        const filtered = catalog.filter(r=>[r.title,r.label,r.keywords].join(' ').toLowerCase().includes(q));
+        matches.replaceChildren(...filtered.map(r=>{
+          const b=document.createElement('button');
+          b.type='button';
+          b.textContent=r.title;
+          b.addEventListener('click',()=>{Modal.close(); r.action();});
+          const label=document.createElement('small');
+          label.textContent=r.label;
+          b.append(label);
+          return b;
+        }));
+        if (!filtered.length) matches.textContent='No matches. Try another term.';
+        select(0);
+      };
+      input.oninput=update;
+      input.onkeydown=e=>{
+        if (e.key==='ArrowDown'||e.key==='ArrowUp') {
+          e.preventDefault();
+          select(index+(e.key==='ArrowDown'?1:-1));
+        } else if (e.key==='Enter') { e.preventDefault(); $('.selected',matches)?.click(); }
+      };
+      update();
+    }});
+  }
+  jump.onclick=search;
+  document.addEventListener('keydown', e=>{
+    if(e.key==='Escape' && navLinksEl.classList.contains('mobile-open')) hamburger.click();
+    if (!(e.metaKey||e.ctrlKey) || e.key.toLowerCase()!=='k' || $('.term-overlay')) return;
+    e.preventDefault();
+    if (navLinksEl.classList.contains('mobile-open')) hamburger.click();
+    if (Modal.isOpen()) Modal.close();
+    else search();
   });
 }

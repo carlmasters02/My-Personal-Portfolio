@@ -2,109 +2,81 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' cdn.jsdelivr.net 'unsafe-inline'; style-src 'self' fonts.googleapis.com 'unsafe-inline'; font-src fonts.gstatic.com; connect-src https://nrwqzxxqivsknkxusdjq.supabase.co; img-src 'self' data:; frame-src 'none'; object-src 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' cdn.jsdelivr.net; style-src 'self' fonts.googleapis.com 'unsafe-inline'; font-src fonts.gstatic.com; connect-src https://nrwqzxxqivsknkxusdjq.supabase.co; img-src 'self' data:; frame-src 'none'; object-src 'none'" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Everyday Cybersecurity Habits That Actually Matter | Carl Masters</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <link rel="stylesheet" href="styles.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <style>
-    body { background: #0a0f0b; color: #e0e0e0; }
-    .article-page { max-width: 780px; margin: 0 auto; padding: 7rem 1.5rem 4rem; }
-    .article-back { display: inline-flex; align-items: center; gap: 0.5em; font-family: var(--font-mono); font-size: 0.82rem; color: #00ff41; text-decoration: none; letter-spacing: 0.06em; margin-bottom: 2.5rem; transition: opacity 0.2s; }
-    .article-back:hover { opacity: 0.7; }
-    .article-tag { display: inline-block; background: rgba(0,255,65,0.12); color: #00ff41; border: 1px solid rgba(0,255,65,0.4); border-radius: 999px; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.22em 0.85em; margin-bottom: 1.2rem; }
-    .article-title { font-size: clamp(1.7rem, 4vw, 2.5rem); font-weight: 700; color: #ffffff; line-height: 1.25; margin-bottom: 0.75rem; border-bottom: 4px solid #00ff41; display: inline-block; padding-bottom: 0.1em; }
-    .article-date { font-family: var(--font-mono); font-size: 0.78rem; color: #00cc33; letter-spacing: 0.06em; margin: 1.2rem 0 2.2rem; display: block; }
-    .article-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-bottom: 1.2rem; }
-    .article-meta .article-tag { margin-bottom: 0; }
-    .article-readtime { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: #8fa398; }
-    .article-body h2 { font-size: 1.25rem; font-weight: 700; color: #00ff41; margin: 2.2rem 0 0.7rem; font-family: var(--font-mono); letter-spacing: 0.04em; text-transform: uppercase; }
-    .article-body p { color: rgba(255,255,255,0.82); line-height: 1.8; margin-bottom: 1.2rem; font-size: 1.02rem; }
-    .article-body ul { color: rgba(255,255,255,0.82); line-height: 1.8; margin: 0 0 1.2rem 1.5rem; font-size: 1.02rem; }
-    .article-body ul li { margin-bottom: 0.45rem; }
-    .article-body strong { color: #ffffff; }
-    .article-body a { text-decoration: underline; text-underline-offset: 3px; }
-    @media (max-width: 900px) {
-      .article-page { padding: 6rem 1.5rem 3.5rem; }
-    }
-    @media (max-width: 720px) {
-      .article-page { padding: 5.5rem 1.25rem 3rem; }
-    }
-    @media (max-width: 480px) {
-      .article-page { padding: 5rem 1rem 2.5rem; }
-      .article-body p, .article-body ul { font-size: 0.95rem; }
-      .article-body ul { margin-left: 1.1rem; }
-      .article-body h2 { font-size: 1.05rem; }
-      .article-back { font-size: 0.78rem; }
-    }
-    @media (max-width: 360px) {
-      .article-page { padding: 4.5rem 0.8rem 2rem; }
-      .article-body p, .article-body ul { font-size: 0.9rem; }
-      .article-body ul { margin-left: 0.9rem; }
-    }
-    /* ── Comments section ── */
-    .comments-section { margin-top: 4rem; }
-    .comment-card { background: #0b1a0e; border: 1px solid rgba(0,255,65,0.18); border-radius: 0.8rem; padding: 1.2rem 1.4rem; margin-bottom: 0.85rem; }
-    .comment-author { font-family: var(--font-mono); font-size: 0.88rem; color: #00ff41; font-weight: 600; margin-bottom: 0.2rem; }
-    .comment-date { font-family: var(--font-mono); font-size: 0.7rem; color: rgba(0,204,51,0.5); margin-bottom: 0.55rem; }
-    .comment-message { color: rgba(255,255,255,0.85); font-size: 0.97rem; line-height: 1.7; white-space: pre-wrap; word-break: break-word; }
-    .comments-empty, .comments-loading { font-family: var(--font-mono); font-size: 0.8rem; color: rgba(0,204,51,0.45); margin-bottom: 1.5rem; }
-    .comment-form-wrap { margin-top: 2rem; background: #0b1a0e; border: 1px solid rgba(0,255,65,0.18); border-radius: 0.8rem; padding: 1.6rem 1.6rem 1.4rem; }
-    .comments-heading { font-family: var(--font-mono); font-size: 0.78rem; color: #00ff41; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1.3rem; }
-    .comment-form-label { font-family: var(--font-mono); font-size: 0.72rem; color: #00cc33; text-transform: uppercase; letter-spacing: 0.08em; display: block; margin-bottom: 0.4rem; }
-    .comment-form-input, .comment-form-textarea { width: 100%; background: #060e07; border: 1px solid rgba(0,255,65,0.2); border-radius: 0.4rem; padding: 0.65rem 0.85rem; color: #e0e0e0; font-family: var(--font-mono); font-size: 0.88rem; margin-bottom: 1rem; box-sizing: border-box; transition: border-color 0.2s; }
-    .comment-form-input:focus, .comment-form-textarea:focus { outline: none; border-color: rgba(0,255,65,0.55); }
-    .comment-form-textarea { resize: vertical; min-height: 90px; }
-    .comment-form-error { color: #ff6b35; font-family: var(--font-mono); font-size: 0.78rem; margin-bottom: 0.7rem; }
-    .comment-submit-btn { background: transparent; border: 1.5px solid #00ff41; color: #00ff41; font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.6rem 1.6rem; border-radius: 0.35rem; cursor: pointer; transition: background 0.2s, color 0.2s; }
-    .comment-submit-btn:hover:not(:disabled) { background: rgba(0,255,65,0.1); }
-    .comment-submit-btn:disabled { opacity: 0.5; cursor: not-allowed; }
-  </style>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.108.2/dist/umd/supabase.min.js" integrity="sha384-JWEyvHh+lRf0sN/WWY+QTQwX+CyWqmNg4tkc8GQzAMEtR2wGNrCJlvnu1lHD1kDm" crossorigin="anonymous"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="portfolio.css" />
+  <link rel="stylesheet" href="reader.css" />
+  <script defer src="script.js"></script>
+  <script defer src="reader.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.108.2/dist/umd/supabase.min.js" integrity="sha384-JWEyvHh+lRf0sN/WWY+QTQwX+CyWqmNg4tkc8GQzAMEtR2wGNrCJlvnu1lHD1kDm" crossorigin="anonymous"></script>
+  <script defer src="comments.js"></script>
 </head>
 <body>
-  <div id="custom-cursor"></div>
-  <canvas id="matrix-canvas"></canvas>
-  <nav id="navbar">
+  <div id="scrollProgress" aria-hidden="true"></div>
+  <nav id="navbar" aria-label="Main">
     <div class="nav-container">
-      <a href="index.html" class="nav-logo" aria-label="Home">
-        <span class="logo-cm">
-          <span class="logo-cm-text">CM</span><span class="logo-cursor" aria-hidden="true"></span>
-        </span>
+      <a href="index.html#home" class="nav-logo" aria-label="Carl Masters home">
+        <svg width="56" height="32" viewBox="0 0 56 32" fill="none" stroke="currentColor" stroke-width="3.8" aria-hidden="true">
+          <path d="M23 7a12 12 0 1 0 0 18M28 30V3l12 17L53 3v27" stroke-linejoin="round"/>
+        </svg>
       </a>
+      <p class="location">Tokyo, Japan <span id="tokyo-time"></span></p>
       <ul class="nav-links">
-        <li><a href="index.html#about">About</a></li>
-        <li><a href="index.html#skills">Skills</a></li>
         <li><a href="index.html#projects">Projects</a></li>
+        <li><a href="index.html#about">About</a></li>
         <li><a href="index.html#education">Background</a></li>
         <li><a href="index.html#resume">Resume</a></li>
-        <li><a href="index.html#blog">Blog</a></li>
-        <li><a href="index.html#contact" class="nav-cta">Contact</a></li>
+        <li><a href="index.html#blog" class="active" aria-current="page">Writing</a></li>
+        <li><a href="index.html#contact" class="nav-cta">Contact <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a></li>
       </ul>
-      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <button id="quickFind" class="icon-control" aria-label="Search this article and portfolio" title="Search this article and portfolio (Ctrl or Command + K)">
+        <svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+      </button>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
     </div>
   </nav>
-
   <main class="article-page">
-    <a href="index.html#blog" class="article-back">&#8592; Back to Blog</a>
-    <div class="article-meta">
-      <span class="article-tag">Cybersecurity</span>
-      <span class="article-readtime">36 min read</span>
-      <time class="article-readtime article-updated" datetime="2026-10-31">Updated Oct 31, 2026</time>
-    </div>
-    <h1 class="article-title">Everyday Cybersecurity Habits That Actually Matter</h1>
-
-    <div class="article-body">
+    <article>
+      <header class="story-header">
+        <div class="container story-intro">
+          <div>
+            <a class="article-back" href="index.html#blog"><span aria-hidden="true">←</span> All writing</a>
+            <h1 class="article-title">Everyday Cybersecurity Habits That Actually Matter</h1>
+            <div class="article-meta">
+              <span class="article-tag">Cybersecurity</span>
+              <span class="article-readtime">36 min read</span>
+              <time class="article-readtime article-updated" datetime="2026-10-31">Updated Oct 31, 2026</time>
+            </div>
+          </div>
+          <svg class="cover" viewBox="0 0 320 260" aria-hidden="true" fill="none" stroke="currentColor">
+            <use href="article-art.svg#article-cybersecurity"/>
+          </svg>
+        </div>
+      </header>
+      <div class="container reading-layout">
+        <nav class="contents" aria-label="Article sections" hidden>
+          <button type="button" id="contents-toggle" aria-controls="chapters" aria-expanded="false">
+            <svg width="18" height="18" viewBox="0 0 18 18" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 4h3m3 0h10M1 9h3m3 0h10M1 14h3m3 0h10"/></svg>
+            <span>On this page</span>
+          </button>
+          <p>On this page</p>
+          <div id="chapters"></div>
+        </nav>
+        <div class="reading-column">
+          <div class="article-body" id="introduction">
       <p>Cybersecurity is not a concern reserved for governments, corporations, or people with something to hide. It is a personal responsibility that every internet user carries, whether they know it or not. The average person has dozens of online accounts, stores sensitive information across multiple devices, and connects to networks they have never thought twice about. That combination creates real exposure to real threats, and most of those threats succeed not through sophisticated technical attacks but through basic human habits.</p>
 
       <p>The uncomfortable truth is that most people are one reused password away from having multiple accounts compromised in a single breach. Most people are one convincing email away from handing their login credentials to an attacker. These are not edge cases. They are among the most common attack vectors in use today, and they work because the habits that enable them are so widespread. The good news is that the habits required to defend against them are just as simple to build. You do not need technical expertise. You need consistency and the right tools.</p>
 
-      <h2>How Strong Passwords Actually Work</h2>
+      <h2 id="how-strong-passwords-actually-work">How Strong Passwords Actually Work</h2>
 
       <p>Most people know their passwords should be strong, but few understand what that actually means or why it matters mathematically. Password strength comes down to one thing: the number of possible combinations an attacker would have to try in order to guess yours. The larger that number, the longer it takes to crack. The longer it takes to crack, the more likely an attacker gives up and moves on to an easier target.</p>
 
@@ -120,7 +92,7 @@
 
       <p>Reusing passwords is one of the most dangerous habits on the internet. The solution is a unique password for every account, which is where the next section comes in.</p>
 
-      <h2>Use a Password Manager</h2>
+      <h2 id="use-a-password-manager">Use a Password Manager</h2>
 
       <p>Knowing that every account needs a unique, strong password immediately raises an obvious problem: no human being can memorize dozens of long, random, unique passwords. Trying to do so leads to one of two outcomes. Either you use simple memorable passwords, which are weak, or you reuse a few stronger ones across sites, which exposes you to credential stuffing. A password manager solves this problem cleanly. It stores all of your passwords in an encrypted vault protected by a single master password. You remember one strong passphrase, and the manager handles everything else, generating unique random passwords for each account and filling them in automatically when you need them.</p>
 
@@ -138,7 +110,7 @@
 
       <p>Pick one of these today and spend thirty minutes migrating your existing passwords into it. Generate new unique passwords for your most important accounts first, starting with email. Any of these tools is a massive improvement over reused or weak passwords, and the habit of letting the manager generate passwords becomes second nature within days. If you also want to keep your real email address out of the next data breach, the companion article <a href="article-privacy.html">The Privacy Stack</a> covers email aliases and other privacy-focused tools that pair well with a password manager.</p>
 
-      <h2>Enable Two-Factor Authentication</h2>
+      <h2 id="enable-two-factor-authentication">Enable Two-Factor Authentication</h2>
 
       <p>A password manager solves the problem of password strength and uniqueness, but even a strong unique password can be stolen. Phishing attacks, malware, or a breach of a site that stored your password incorrectly can all hand an attacker valid credentials. Two-factor authentication, commonly called 2FA, means that a stolen password alone is not enough to access your account. Whoever is trying to log in also needs a second piece of proof that only you should have.</p>
 
@@ -156,7 +128,7 @@
 
       <p>Enable 2FA on your email account first. Email is the recovery mechanism for almost every other account you own. If an attacker gets into your email, they can reset passwords and take over everything else. After email, prioritize banking, financial services, and any account that stores payment information.</p>
 
-      <h2>Passkeys: The Login That Cannot Be Phished</h2>
+      <h2 id="passkeys-the-login-that-cannot-be-phished">Passkeys: The Login That Cannot Be Phished</h2>
 
       <p>A passkey replaces a password entirely. Instead of a secret you type, your device creates a matched pair of cryptographic keys for each account: a private key that never leaves your device, and a public key that the website stores. When you log in, the website sends your device a challenge, your device proves it holds the private key after you unlock it with your fingerprint, your face, or your device PIN, and you are in. There is nothing to type and nothing to remember, and there is nothing useful for a website to leak in a breach, because the site only ever holds the public half.</p>
 
@@ -166,7 +138,7 @@
 
       <p>Where you store your passkeys matters. Apple, Google, and Microsoft each encourage you to keep passkeys in their own ecosystems, which can make it harder to switch platforms later. Password managers including Bitwarden, 1Password, Proton Pass, and Dashlane can store passkeys too and sync them across every device and operating system you use. Wherever you keep them, make sure each important account also has a backup way in, such as saved recovery codes, so that losing a single device does not lock you out.</p>
 
-      <h2>When Two-Factor Authentication Is Not Enough</h2>
+      <h2 id="when-two-factor-authentication-is-not-enough">When Two-Factor Authentication Is Not Enough</h2>
 
       <p>Two-factor authentication is still essential, but attackers have adapted to it. The most important change is that they no longer need your password or your code if they can steal what you receive after logging in. When you sign in to a website, it gives your browser a small piece of data called a session cookie, so you do not have to log in again on every page. To the website, whoever holds that cookie is you.</p>
 
@@ -178,7 +150,7 @@
 
       <p>The defenses follow from how these attacks work. Use passkeys or hardware security keys on your most important accounts, since they are immune to relay phishing. Never download pirated software or programs from unofficial sources, one of the most common ways infostealer infections begin, along with the ClickFix trick described later in this article. And if you suspect an account has been compromised, do not just change the password. Use the option most services offer to sign out of all other sessions or devices, because a stolen session cookie can keep working even after the password has changed.</p>
 
-      <h2>One Ecosystem or Many Providers?</h2>
+      <h2 id="one-ecosystem-or-many-providers">One Ecosystem or Many Providers?</h2>
 
       <p>By this point you have a password manager, an authenticator, and probably passkeys on your most important accounts. A related question is whether all of those should come from the same company. Many providers offer an entire ecosystem under a single account: Google, Apple, and Microsoft on the mainstream side, and Proton on the privacy-focused side, bundle email, cloud storage, passwords, and more together. The alternative is to compartmentalize, spreading your services across separate providers that have no connection to each other. Neither approach is wrong, and each comes with real tradeoffs.</p>
 
@@ -186,7 +158,7 @@
 
       <p>The best approach for most people sits in between, and it comes down to separating the keys to your accounts rather than separating everything. Your email is the most important account you own, because almost every other service resets its password through it, so whoever controls your email can take over the rest. Your password manager holds the login to everything else. Your two-factor codes are the backstop if a password leaks. Keeping these three apart, for example Bitwarden for passwords, Aegis or 2FAS for codes, and a separate provider for email, means one compromise does not hand over the whole chain. For the same reason, think twice before storing your two-factor codes inside your password manager, a feature several of them offer: if that one vault is breached, the attacker has both your password and your second factor, and two-factor authentication quietly becomes one-factor. If you do keep these tools in one ecosystem, protect that account with a passkey or hardware security key, because it has become the key to everything. Beyond those three, bundling services such as cloud storage, a VPN, or a calendar is mostly a question of convenience, and staying within one trusted ecosystem for them is a perfectly reasonable choice.</p>
 
-      <h2>Recognize Phishing Attempts</h2>
+      <h2 id="recognize-phishing-attempts">Recognize Phishing Attempts</h2>
 
       <p>Technical defenses only go so far. Phishing works by bypassing them entirely and targeting human psychology instead. An attacker does not need to crack your encryption if they can convince you to hand over your credentials voluntarily. Phishing remains one of the most common ways attackers break in, from large corporate breaches down to individual account takeovers, and in 2025 it generated more complaints to the FBI than any other type of cybercrime. It succeeds because the fake messages are often genuinely difficult to distinguish from real ones.</p>
 
@@ -200,7 +172,7 @@
 
       <p>If you receive a suspicious email, never click the link in it. Instead, open a new browser tab and type the organization's website address directly. If the email claims there is a problem with your account, logging in through the official site will surface it if the problem is real. If you believe you may have clicked a phishing link, change your password on the affected account immediately, revoke any active sessions if the platform allows it, check for any account changes made after the click, and enable 2FA if it was not already active. If you entered financial information, contact your bank or card provider directly.</p>
 
-      <h2>AI-Powered Scams and Deepfakes</h2>
+      <h2 id="ai-powered-scams-and-deepfakes">AI-Powered Scams and Deepfakes</h2>
 
       <p>For years, the standard advice for spotting a scam was to look for clumsy writing, odd phrasing, and obvious mistakes. That advice is now outdated. AI tools can produce fluent, personalized messages in seconds, tailored with details scraped from your social media profiles, and they can do it in any language. The safest assumption today is that a scam message can look and sound perfect.</p>
 
@@ -210,7 +182,7 @@
 
       <p>Because fakes are getting harder to spot, the best defense is verification rather than detection. Agree on a code word with your family that anyone calling in a genuine emergency would know. If a call, message, or video asks you for money, passwords, or personal information, especially with pressure to act quickly, hang up and contact the person or organization directly using a phone number you already have. At work, confirm any unusual payment request through a second, separate channel, no matter how senior the person asking appears to be. And remember that real banks and government agencies will never ask you to move your money into a so-called safe account or to pay with gift cards or cryptocurrency.</p>
 
-      <h2>Tricks That Make You Hack Yourself</h2>
+      <h2 id="tricks-that-make-you-hack-yourself">Tricks That Make You Hack Yourself</h2>
 
       <p>Security software has become good at blocking malicious files, so attackers have increasingly shifted to tricks that get you to do the dangerous part yourself. These attacks do not rely on a software flaw. They rely on you following instructions that look routine.</p>
 
@@ -222,7 +194,7 @@
 
       <p>Browser extensions deserve caution too. An extension can have deep access to every page you visit, and a popular extension can be sold to a new owner or have its developer's account phished, after which a malicious update is pushed automatically to every user. In late December 2024, attackers phished a developer at the security company Cyberhaven and published a version of its Chrome extension that stole users' session cookies, and the same campaign compromised more than a dozen other Chrome extensions, which together had been installed by well over a million people. Keep the number of extensions you install small, remove any you no longer use, and stick to well-known developers.</p>
 
-      <h2>Browsing Safely and Understanding What URLs Are Actually Telling You</h2>
+      <h2 id="browsing-safely-and-understanding-what-urls-are-actually-telling-you">Browsing Safely and Understanding What URLs Are Actually Telling You</h2>
 
       <p>Most people look at a link and see a string of text. Attackers see an opportunity. URLs contain a significant amount of information about where you are actually going, and learning to read them is one of the most practical and underused defenses available to everyday users. A moment of attention to the address bar can be the difference between landing on a legitimate site and handing your credentials to a fake one.</p>
 
@@ -242,7 +214,7 @@
 
       <p>Drive-by downloads are a threat worth understanding. Some malicious pages are designed so that simply visiting them triggers a download or runs malicious code without any user interaction. These attacks typically exploit vulnerabilities in outdated browsers or browser plugins. Keeping your browser updated to the latest version is the primary defense, along with using a browser that has strong default protections. Brave blocks a wide range of malicious content at the network level before it even reaches the page rendering stage, which meaningfully reduces exposure to this class of attack.</p>
 
-      <h2>Be Careful on Public WiFi</h2>
+      <h2 id="be-careful-on-public-wifi">Be Careful on Public WiFi</h2>
 
       <p>Connecting to a public WiFi network is a routine action that most people perform without a second thought. It is also one of the easiest ways to expose traffic to an attacker who happens to be on the same network. Open networks, meaning those without a password, transmit data in a way that can be observed by other devices on the same network. Even password-protected public networks share the same encryption key among all users, which means other users on the network can potentially observe each other's traffic under certain conditions. Networks using WPA3, the current WiFi security standard, fix this by giving each device its own encryption key, but many public networks still run older setups.</p>
 
@@ -262,7 +234,7 @@
 
       <p>Beyond using a VPN, avoid accessing banking or sensitive accounts on public networks whenever possible. Prefer HTTPS sites over HTTP for any browsing you do. After using a public network, remove it from your saved networks so your device does not reconnect automatically in the future.</p>
 
-      <h2>Lock Down Your Phone Number and Your Identity</h2>
+      <h2 id="lock-down-your-phone-number-and-your-identity">Lock Down Your Phone Number and Your Identity</h2>
 
       <p>Your phone number has quietly become a master key. It is used to recover accounts, receive login codes, and verify your identity with banks. The SIM swapping attack described earlier is one way criminals steal it. A related attack, called port-out fraud, transfers your number to a different carrier entirely. The major US carriers now offer free protections against both, but you usually have to turn them on yourself. Verizon offers Number Lock and SIM Protection in the My Verizon app. T-Mobile offers SIM Protection along with a separate Account Takeover Protection feature that blocks port-outs, and you need both. AT&amp;T offers Wireless Account Lock in the myAT&amp;T app. Carriers rename and move these settings often, so if the names do not match what you see, look in the security section of your account. While you are there, set a strong account PIN that you do not use anywhere else.</p>
 
@@ -270,7 +242,7 @@
 
       <p>Finally, find out which of your accounts have already been exposed. <strong>Have I Been Pwned</strong> is a free service created by security researcher Troy Hunt that lets you enter your email address and see which known data breaches included it. You can also sign up to be notified of future breaches. Most password managers, including Bitwarden and 1Password, can also flag passwords in your vault that have appeared in breaches. When you find an exposed account, change its password and the password of any other account where you reused it.</p>
 
-      <h2>Keep Your Software Updated</h2>
+      <h2 id="keep-your-software-updated">Keep Your Software Updated</h2>
 
       <p>Software vulnerabilities are discovered constantly. Researchers find them, vendors patch them, and attackers exploit the window between discovery and the moment users apply the patch. That window can range from hours to years depending on the user's update habits, and attackers actively scan for systems running known vulnerable versions of software. Running outdated software is not a passive risk; it is a known target.</p>
 
@@ -284,7 +256,7 @@
 
       <p>If you are running software or an operating system that is no longer receiving security updates from its vendor, that software is a permanent liability. Older versions of Windows, end-of-life versions of Android, and discontinued apps no longer receive patches regardless of how serious the vulnerability discovered. The practical response is to switch to a supported alternative. Windows 10 is the most common example today: it reached its end of support in October 2025, and computers still running it only receive security fixes through a temporary extended update program, which is free only if you link the computer to a Microsoft account and is scheduled to end in October 2027. An older operating system that feels comfortable is not worth the exposure it creates by being permanently unpatched.</p>
 
-      <h2>Back Up Your Data and Secure Your Devices</h2>
+      <h2 id="back-up-your-data-and-secure-your-devices">Back Up Your Data and Secure Your Devices</h2>
 
       <p>Ransomware is malware that encrypts your files and demands payment to unlock them, and it hits individuals, schools, and hospitals as well as large companies. A good backup is the one defense that makes it irrelevant: if your files are safely copied elsewhere, you can wipe the infected device and restore them without paying anyone. The standard approach is the 3-2-1 rule: keep three copies of anything important, on two different types of storage, with one copy kept somewhere else, such as an encrypted cloud backup or a drive stored at a family member's home. Keep at least one backup disconnected from your computer when you are not using it, because ransomware will encrypt anything it can reach, including plugged-in external drives. Be aware that a cloud sync folder is not the same as a backup. If your files are encrypted or deleted, the sync faithfully copies that damage everywhere, although many cloud services keep a version history that can help you roll back.</p>
 
@@ -292,120 +264,58 @@
 
       <p>For people at higher risk of targeted attacks, such as journalists, activists, politicians, and others who might be targeted by government spyware, both major phone platforms now offer a hardened mode. Apple's <strong>Lockdown Mode</strong>, introduced in 2022, and Android's <strong>Advanced Protection</strong>, introduced with Android 16 in 2025, switch off features that spyware has exploited in the past and block risky connections like 2G cellular networks, and Android's version also prevents installing apps from outside official stores. They can break some websites and features, so most people do not need them, but they are easy to turn on and off if your situation calls for it.</p>
 
-      <h2>Closing Thoughts</h2>
+      <h2 id="closing-thoughts">Closing Thoughts</h2>
 
       <p>Cybersecurity is not about living in fear of every click. It is about being an informed and responsible digital citizen who has made deliberate choices about their exposure. The threats covered in this article are not hypothetical. They affect millions of people every year, and most of them succeed because of habits that are straightforward to change.</p>
 
       <p>Start with two things: a password manager and two-factor authentication on your email, ideally with a passkey. Those two changes alone remove a large share of the risk that most people face from credential theft and account takeover. Then build from there. Learn to read URLs before you click them. Think twice before opening an unexpected attachment, and never paste a command a website tells you to run. Verify any urgent request for money through a second channel, no matter how real the voice or face on the other end seems. Lock your phone number with your carrier and freeze your credit. Keep your devices updated and your important files backed up. Use a VPN on public networks.</p>
 
       <p>None of these habits require technical expertise. They require awareness and a few hours of setup. That investment pays returns continuously, quietly, in the background. Security is not a single action you take once. It is a posture you maintain, and maintaining it is far more accessible than most people assume.</p>
-    </div>
-
-    <section class="comments-section">
-      <div id="comments-list"><p class="comments-loading">Loading comments...</p></div>
-      <div class="comment-form-wrap">
-        <p class="comments-heading">LEAVE A COMMENT</p>
-        <form id="comment-form" novalidate>
-          <label class="comment-form-label" for="comment-name">Name</label>
-          <input class="comment-form-input" type="text" id="comment-name" placeholder="Your name" autocomplete="name" required />
-          <label class="comment-form-label" for="comment-message">Message</label>
-          <textarea class="comment-form-textarea" id="comment-message" placeholder="Your message..." rows="4" required></textarea>
-          <p class="comment-form-error" id="comment-form-error" style="display:none;"></p>
-          <input type="text" id="comment-hp" name="website" autocomplete="off" tabindex="-1" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0;width:0;border:0;padding:0;" />
-          <button class="comment-submit-btn" type="submit" id="comment-submit-btn">POST COMMENT</button>
-        </form>
+          </div>
+          <a class="next-story" href="article-local-ai.html">
+            <span>Read next <span aria-hidden="true">↗</span></span>
+            <strong>Local AI: How to Run Your Own Models Privately and Securely</strong>
+          </a>
+          <section class="comments-section" id="comments" data-post="article-cybersecurity">
+            <h2>Comments</h2>
+            <div aria-live="polite" id="comments-list"><p class="comments-loading">Loading comments...</p></div>
+            <div class="comment-form-wrap">
+              <p class="comments-heading">Leave a comment</p>
+              <form id="comment-form" novalidate>
+                <label class="comment-form-label" for="comment-name">Name</label>
+                <input class="comment-form-input" type="text" id="comment-name" placeholder="Your name" autocomplete="name" required />
+                <label class="comment-form-label" for="comment-message">Message</label>
+                <textarea class="comment-form-textarea" id="comment-message" placeholder="Your message…" rows="4" required></textarea>
+                <p class="comment-form-error" role="alert" id="comment-form-error" style="display:none;"></p>
+                <input type="text" id="comment-hp" name="website" autocomplete="off" tabindex="-1" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0;width:0;border:0;padding:0;" />
+                <button class="comment-submit-btn" type="submit" id="comment-submit-btn" disabled>Post comment</button>
+              </form>
+            </div>
+          </section>
+        </div>
       </div>
-    </section>
-    <script>
-    (function () {
-      var SUPABASE_URL     = 'https://nrwqzxxqivsknkxusdjq.supabase.co';
-      var SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5yd3F6eHhxaXZza25reHVzZGpxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU4NzQzNDEsImV4cCI6MjA5MTQ1MDM0MX0.XIsvFBQ1MfP2RtVZEJ7V8puD0-willRK1MoigskOLkU';
-      var POST_SLUG        = 'article-cybersecurity';
-
-      var listEl = document.getElementById('comments-list');
-      var form   = document.getElementById('comment-form');
-      var nameEl = document.getElementById('comment-name');
-      var msgEl  = document.getElementById('comment-message');
-      var errEl  = document.getElementById('comment-form-error');
-      var btn    = document.getElementById('comment-submit-btn');
-
-      // Guard: verify Supabase CDN loaded before doing anything
-      if (typeof window.supabase === 'undefined') {
-        console.error('[Comments] Supabase CDN failed to load. window.supabase is undefined.');
-        listEl.innerHTML = '<p class="comments-empty">Could not initialize comments. Please refresh the page.</p>';
-        return;
-      }
-
-      var client = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-      console.log('[Comments] Supabase client initialized for slug:', POST_SLUG);
-
-      function esc(s) {
-        return String(s)
-          .replace(/&/g, '&amp;').replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-      }
-
-      async function load() {
-        listEl.innerHTML = '<p class="comments-loading">Loading comments...</p>';
-        var res = await client
-          .from('comments')
-          .select('id,name,message,created_at')
-          .eq('post_slug', POST_SLUG)
-          .order('created_at', { ascending: true });
-        if (res.error) {
-          console.error('[Comments] fetch error:', res.error);
-          listEl.innerHTML = '<p class="comments-empty">Could not load comments. Please refresh the page.</p>';
-          return;
-        }
-        console.log('[Comments] fetched', res.data ? res.data.length : 0, 'comments');
-        if (!res.data || res.data.length === 0) {
-          listEl.innerHTML = '<p class="comments-empty">No comments yet. Be the first to leave one.</p>';
-          return;
-        }
-        listEl.innerHTML = res.data.map(function (c) {
-          var d  = new Date(c.created_at);
-          var ds = d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })
-                 + ' \u00b7 '
-                 + d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
-          return '<div class="comment-card">'
-            + '<div class="comment-author">' + esc(c.name) + '</div>'
-            + '<div class="comment-date">' + ds + '</div>'
-            + '<div class="comment-message">' + esc(c.message) + '</div>'
-            + '</div>';
-        }).join('');
-      }
-
-      form.addEventListener('submit', async function (e) {
-        e.preventDefault();
-        errEl.style.display = 'none';
-        var name = nameEl.value.trim();
-        var msg  = msgEl.value.trim();
-        if (!name || !msg) return;
-        var hp = document.getElementById('comment-hp');
-        if (hp && hp.value.length > 0) return;
-        btn.disabled = true;
-        btn.textContent = 'POSTING\u2026';
-        var res = await client
-          .from('comments')
-          .insert([{ post_slug: POST_SLUG, name: name, message: msg }]);
-        btn.disabled = false;
-        btn.textContent = 'POST COMMENT';
-        if (res.error) {
-          console.error('[Comments] insert error:', res.error);
-          errEl.textContent = 'Comment could not be posted. Please try again.';
-          errEl.style.display = 'block';
-          return;
-        }
-        nameEl.value = '';
-        msgEl.value  = '';
-        await load();
-      });
-
-      load();
-    })();
-    </script>
+    </article>
   </main>
 
-  <script src="script.js"></script>
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <p>Designed &amp; Built by <span class="accent">Carl Masters</span></p>
+      <p class="footer-sub">© 2026 &mdash; All rights reserved</p>
+    </div>
+  </footer>
+
+  <!-- Back to top -->
+  <button id="backToTopBtn" aria-label="Back to top">↑</button>
+
+  <!-- ===== UNIFIED MODAL ===== -->
+  <div class="modal-overlay" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal-card" id="modalCard">
+      <button class="modal-close" id="modalClose" aria-label="Close">&times;</button>
+      <h3 class="modal-title" id="modalTitle"></h3>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
 </body>
 </html>

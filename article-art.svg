@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <!-- Article covers use the same technical linework as the project gallery. -->
+  <symbol id="article-privacy" viewBox="0 0 320 260">
+    <g stroke-width="1.5" fill="#0c201c">
+      <path d="M37 179 160 123 283 179 160 235Z" opacity=".55"/>
+      <path d="M37 147 160 91 283 147 160 203Z" opacity=".75"/>
+      <path d="M37 115 160 59 283 115 160 171Z" fill="#10372b"/>
+      <path d="M37 115v64m246-64v64m-123-8v64" stroke-dasharray="2 5" opacity=".55"/>
+      <path d="M66 115 160 72 254 115 160 158Z" fill="none" stroke-dasharray="3 5" opacity=".55"/>
+      <path d="M130 75V52a30 30 0 0 1 60 0v23h-12V52a18 18 0 0 0-36 0v23Z" fill="#184b38"/>
+      <rect x="119" y="67" width="82" height="65" rx="10" fill="#0d281f" stroke-width="2"/>
+      <path d="M156 103a9 9 0 1 1 8 0l2 12h-12Z" fill="currentColor"/>
+    </g>
+    <g fill="currentColor" stroke="none">
+      <circle cx="37" cy="115" r="3.5"/><circle cx="283" cy="115" r="3.5"/><circle cx="160" cy="171" r="3.5"/>
+    </g>
+  </symbol>
+  <symbol id="article-cybersecurity" viewBox="0 0 320 260">
+    <g fill="none" stroke-width="2">
+      <path d="M57 77V42h35m136 0h35v35M57 183v35h35m136 0h35v-35" opacity=".55"/>
+      <g stroke-width="3.4">
+        <path d="M96 70q57-71 123-9M82 105q0-8 5-18m144-10q9 17 9 39m-1 14-4 30" opacity=".45"/>
+        <path d="M78 147q6-15 6-27m9 55q6-13 6-57c0-74 102-91 123-20m2 17-3 45" opacity=".63"/>
+        <path d="M105 193q10-22 10-71 0-29 17-42m16-8c33-9 61 11 61 47q0 12-3 25" opacity=".84"/>
+        <path d="M122 204q9-25 9-82c0-48 63-48 63-4q0 29-7 55"/>
+        <path d="M139 215q9-32 9-92c0-26 29-27 29-4 0 20-2 36-6 49m-10 32-4 17"/>
+        <path d="M162 117q0 38-9 70"/>
+      </g>
+      <circle cx="219" cy="182" r="38" fill="#102b22"/>
+      <path d="m201 181 12 13 24-26" stroke-width="4"/>
+    </g>
+  </symbol>
+  <symbol id="article-local-ai" viewBox="0 0 320 260">
+    <g stroke-width="1.5">
+      <g opacity=".7">
+        <path d="M92 91H68L46 69H23m69 46H33m59 30H51l-21 21m62 3H71l-27 27M228 91h24l22-22h23m-69 46h59m-59 30h41l21 21m-62 3h21l27 27M124 61V43l-17-17m40 35V19m26 42V19m23 42V43l17-17M124 199v18l-17 17m40-35v42m26-42v42m23-42v18l17 17"/>
+        <circle cx="23" cy="69" r="4"/><circle cx="33" cy="115" r="4"/><circle cx="30" cy="166" r="4"/><circle cx="44" cy="196" r="4"/>
+        <circle cx="297" cy="69" r="4"/><circle cx="287" cy="115" r="4"/><circle cx="290" cy="166" r="4"/><circle cx="276" cy="196" r="4"/>
+      </g>
+      <rect x="90" y="60" width="140" height="140" rx="13" fill="#11352a"/>
+      <rect x="101" y="71" width="118" height="118" rx="7" fill="#0a1716"/>
+      <path d="m122 103 38 27-38 27m0-54 38-14 38 27-38 14 38 14-38 27-38-14m38-68v82" opacity=".7"/>
+      <g fill="#65f1b5"><circle cx="122" cy="103" r="5"/><circle cx="122" cy="157" r="5"/><circle cx="160" cy="89" r="5"/><circle cx="160" cy="130" r="6"/><circle cx="160" cy="171" r="5"/><circle cx="198" cy="116" r="5"/><circle cx="198" cy="144" r="5"/></g>
+    </g>
+  </symbol>
+  <symbol id="article-resume" viewBox="0 0 320 260">
+    <g stroke-width="1.7" fill="#0c1b19">
+      <rect x="74" y="46" width="154" height="182" rx="8" transform="rotate(-12 151 137)" opacity=".5"/>
+      <rect x="90" y="30" width="154" height="190" rx="8" transform="rotate(8 167 125)" opacity=".8"/>
+      <path d="M85 29h121l31 31v159H85Z" fill="#0e231e"/>
+      <path d="M206 29v31h31M104 106h114m-114 61h114" opacity=".6"/>
+      <circle cx="127" cy="74" r="21"/>
+      <circle cx="127" cy="69" r="7"/>
+      <path d="M113 89q14-24 28 0m45 32h19m-19 14h32m-32 14h12M161 69h33m-33 13h48M105 121h63m-63 14h44m-44 14h51m-51 34h59m-59 13h36"/>
+      <circle cx="222" cy="190" r="36" fill="#164433" stroke-width="2"/>
+      <path d="m206 190 11 11 22-24" stroke-width="4"/>
+    </g>
+  </symbol>
+</svg>

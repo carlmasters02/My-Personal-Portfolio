@@ -2,112 +2,83 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' cdn.jsdelivr.net 'unsafe-inline'; style-src 'self' fonts.googleapis.com 'unsafe-inline'; font-src fonts.gstatic.com; connect-src https://nrwqzxxqivsknkxusdjq.supabase.co; img-src 'self' data:; frame-src 'none'; object-src 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' cdn.jsdelivr.net; style-src 'self' fonts.googleapis.com 'unsafe-inline'; font-src fonts.gstatic.com; connect-src https://nrwqzxxqivsknkxusdjq.supabase.co; img-src 'self' data:; frame-src 'none'; object-src 'none'" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>The Privacy Stack | Carl Masters</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <link rel="stylesheet" href="styles.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <style>
-    body { background: #0a0f0b; color: #e0e0e0; }
-    .article-page { max-width: 780px; margin: 0 auto; padding: 7rem 1.5rem 4rem; }
-    .article-back { display: inline-flex; align-items: center; gap: 0.5em; font-family: var(--font-mono); font-size: 0.82rem; color: #00ff41; text-decoration: none; letter-spacing: 0.06em; margin-bottom: 2.5rem; transition: opacity 0.2s; }
-    .article-back:hover { opacity: 0.7; }
-    .article-tag { display: inline-block; background: rgba(0,255,65,0.12); color: #00ff41; border: 1px solid rgba(0,255,65,0.4); border-radius: 999px; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.22em 0.85em; margin-bottom: 1.2rem; }
-    .article-title { font-size: clamp(1.7rem, 4vw, 2.5rem); font-weight: 700; color: #ffffff; line-height: 1.25; margin-bottom: 0.75rem; border-bottom: 4px solid #00ff41; display: inline-block; padding-bottom: 0.1em; }
-    .article-date { font-family: var(--font-mono); font-size: 0.78rem; color: #00cc33; letter-spacing: 0.06em; margin: 1.2rem 0 2.2rem; display: block; }
-    .article-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-bottom: 1.2rem; }
-    .article-meta .article-tag { margin-bottom: 0; }
-    .article-readtime { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: #8fa398; }
-    .article-body h2 { font-size: 1.25rem; font-weight: 700; color: #00ff41; margin: 2.2rem 0 0.7rem; font-family: var(--font-mono); letter-spacing: 0.04em; text-transform: uppercase; }
-    .article-body p { color: rgba(255,255,255,0.82); line-height: 1.8; margin-bottom: 1.2rem; font-size: 1.02rem; }
-    .article-body ul { color: rgba(255,255,255,0.82); line-height: 1.8; margin: 0 0 1.2rem 1.5rem; font-size: 1.02rem; }
-    .article-body ul li { margin-bottom: 0.45rem; }
-    .article-body strong { color: #ffffff; }
-    .article-body a { text-decoration: underline; text-underline-offset: 3px; }
-    .swap-label { display: inline-block; font-family: var(--font-mono); font-size: 0.72rem; color: #0a0f0b; background: #00ff41; border-radius: 4px; padding: 0.1em 0.55em; font-weight: 700; letter-spacing: 0.04em; margin-right: 0.4em; vertical-align: middle; }
-    @media (max-width: 900px) {
-      .article-page { padding: 6rem 1.5rem 3.5rem; }
-    }
-    @media (max-width: 720px) {
-      .article-page { padding: 5.5rem 1.25rem 3rem; }
-    }
-    @media (max-width: 480px) {
-      .article-page { padding: 5rem 1rem 2.5rem; }
-      .article-body p, .article-body ul { font-size: 0.95rem; }
-      .article-body ul { margin-left: 1.1rem; }
-      .article-body h2 { font-size: 1.05rem; }
-      .article-back { font-size: 0.78rem; }
-    }
-    @media (max-width: 360px) {
-      .article-page { padding: 4.5rem 0.8rem 2rem; }
-      .article-body p, .article-body ul { font-size: 0.9rem; }
-      .article-body ul { margin-left: 0.9rem; }
-    }
-    /* ── Comments section ── */
-    .comments-section { margin-top: 4rem; }
-    .comment-card { background: #0b1a0e; border: 1px solid rgba(0,255,65,0.18); border-radius: 0.8rem; padding: 1.2rem 1.4rem; margin-bottom: 0.85rem; }
-    .comment-author { font-family: var(--font-mono); font-size: 0.88rem; color: #00ff41; font-weight: 600; margin-bottom: 0.2rem; }
-    .comment-date { font-family: var(--font-mono); font-size: 0.7rem; color: rgba(0,204,51,0.5); margin-bottom: 0.55rem; }
-    .comment-message { color: rgba(255,255,255,0.85); font-size: 0.97rem; line-height: 1.7; white-space: pre-wrap; word-break: break-word; }
-    .comments-empty, .comments-loading { font-family: var(--font-mono); font-size: 0.8rem; color: rgba(0,204,51,0.45); margin-bottom: 1.5rem; }
-    .comment-form-wrap { margin-top: 2rem; background: #0b1a0e; border: 1px solid rgba(0,255,65,0.18); border-radius: 0.8rem; padding: 1.6rem 1.6rem 1.4rem; }
-    .comments-heading { font-family: var(--font-mono); font-size: 0.78rem; color: #00ff41; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1.3rem; }
-    .comment-form-label { font-family: var(--font-mono); font-size: 0.72rem; color: #00cc33; text-transform: uppercase; letter-spacing: 0.08em; display: block; margin-bottom: 0.4rem; }
-    .comment-form-input, .comment-form-textarea { width: 100%; background: #060e07; border: 1px solid rgba(0,255,65,0.2); border-radius: 0.4rem; padding: 0.65rem 0.85rem; color: #e0e0e0; font-family: var(--font-mono); font-size: 0.88rem; margin-bottom: 1rem; box-sizing: border-box; transition: border-color 0.2s; }
-    .comment-form-input:focus, .comment-form-textarea:focus { outline: none; border-color: rgba(0,255,65,0.55); }
-    .comment-form-textarea { resize: vertical; min-height: 90px; }
-    .comment-form-error { color: #ff6b35; font-family: var(--font-mono); font-size: 0.78rem; margin-bottom: 0.7rem; }
-    .comment-submit-btn { background: transparent; border: 1.5px solid #00ff41; color: #00ff41; font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.6rem 1.6rem; border-radius: 0.35rem; cursor: pointer; transition: background 0.2s, color 0.2s; }
-    .comment-submit-btn:hover:not(:disabled) { background: rgba(0,255,65,0.1); }
-    .comment-submit-btn:disabled { opacity: 0.5; cursor: not-allowed; }
-  </style>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.108.2/dist/umd/supabase.min.js" integrity="sha384-JWEyvHh+lRf0sN/WWY+QTQwX+CyWqmNg4tkc8GQzAMEtR2wGNrCJlvnu1lHD1kDm" crossorigin="anonymous"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="portfolio.css" />
+  <link rel="stylesheet" href="reader.css" />
+  <script defer src="script.js"></script>
+  <script defer src="reader.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.108.2/dist/umd/supabase.min.js" integrity="sha384-JWEyvHh+lRf0sN/WWY+QTQwX+CyWqmNg4tkc8GQzAMEtR2wGNrCJlvnu1lHD1kDm" crossorigin="anonymous"></script>
+  <script defer src="comments.js"></script>
 </head>
 <body>
-  <div id="custom-cursor"></div>
-  <canvas id="matrix-canvas"></canvas>
-  <nav id="navbar">
+  <div id="scrollProgress" aria-hidden="true"></div>
+  <nav id="navbar" aria-label="Main">
     <div class="nav-container">
-      <a href="index.html" class="nav-logo" aria-label="Home">
-        <span class="logo-cm">
-          <span class="logo-cm-text">CM</span><span class="logo-cursor" aria-hidden="true"></span>
-        </span>
+      <a href="index.html#home" class="nav-logo" aria-label="Carl Masters home">
+        <svg width="56" height="32" viewBox="0 0 56 32" fill="none" stroke="currentColor" stroke-width="3.8" aria-hidden="true">
+          <path d="M23 7a12 12 0 1 0 0 18M28 30V3l12 17L53 3v27" stroke-linejoin="round"/>
+        </svg>
       </a>
+      <p class="location">Tokyo, Japan <span id="tokyo-time"></span></p>
       <ul class="nav-links">
-        <li><a href="index.html#about">About</a></li>
-        <li><a href="index.html#skills">Skills</a></li>
         <li><a href="index.html#projects">Projects</a></li>
+        <li><a href="index.html#about">About</a></li>
         <li><a href="index.html#education">Background</a></li>
         <li><a href="index.html#resume">Resume</a></li>
-        <li><a href="index.html#blog">Blog</a></li>
-        <li><a href="index.html#contact" class="nav-cta">Contact</a></li>
+        <li><a href="index.html#blog" class="active" aria-current="page">Writing</a></li>
+        <li><a href="index.html#contact" class="nav-cta">Contact <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a></li>
       </ul>
-      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <button id="quickFind" class="icon-control" aria-label="Search this article and portfolio" title="Search this article and portfolio (Ctrl or Command + K)">
+        <svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+      </button>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
     </div>
   </nav>
-
   <main class="article-page">
-    <a href="index.html#blog" class="article-back">&#8592; Back to Blog</a>
-    <div class="article-meta">
-      <span class="article-tag">Privacy</span>
-      <span class="article-readtime">54 min read</span>
-      <time class="article-readtime article-updated" datetime="2026-10-31">Updated Oct 31, 2026</time>
-    </div>
-    <h1 class="article-title">The Privacy Stack: Open Source and Encrypted Alternatives for Every App You Use</h1>
-
-    <div class="article-body">
+    <article>
+      <header class="story-header">
+        <div class="container story-intro">
+          <div>
+            <a class="article-back" href="index.html#blog"><span aria-hidden="true">←</span> All writing</a>
+            <h1 class="article-title">The Privacy Stack: Open Source and Encrypted Alternatives for Every App You Use</h1>
+            <div class="article-meta">
+              <span class="article-tag">Privacy</span>
+              <span class="article-readtime">54 min read</span>
+              <time class="article-readtime article-updated" datetime="2026-10-31">Updated Oct 31, 2026</time>
+            </div>
+          </div>
+          <svg class="cover" viewBox="0 0 320 260" aria-hidden="true" fill="none" stroke="currentColor">
+            <use href="article-art.svg#article-privacy"/>
+          </svg>
+        </div>
+      </header>
+      <div class="container reading-layout">
+        <nav class="contents" aria-label="Article sections" hidden>
+          <button type="button" id="contents-toggle" aria-controls="chapters" aria-expanded="false">
+            <svg width="18" height="18" viewBox="0 0 18 18" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 4h3m3 0h10M1 9h3m3 0h10M1 14h3m3 0h10"/></svg>
+            <span>On this page</span>
+          </button>
+          <p>On this page</p>
+          <div id="chapters"></div>
+        </nav>
+        <div class="reading-column">
+          <div class="article-body" id="introduction">
       <p>Privacy is not about hiding. It is about control. Every day, the apps and services most people use without a second thought are quietly collecting data: what you search, who you message, where you go, what you buy, what you read, and how long you look at it. This data is packaged, sold, and used to build detailed profiles that follow you across the internet. The companies doing this are not villains. They are businesses, and your attention and behavior happen to be extraordinarily valuable commodities in the advertising economy.</p>
 
       <p>The problem is that most people never agreed to this arrangement in any meaningful way. The terms of service are thousands of words long and written by lawyers. The default settings are configured to maximize data collection, not to protect you. And the consequences of this surveillance extend far beyond targeted ads. Data collected today can be breached tomorrow, subpoenaed next year, or repurposed in ways that cannot be anticipated. Medical searches, political views, relationship problems, financial struggles: all of it sits in databases that you have no control over.</p>
 
       <p>The good news is that this is not hopeless. For almost every mainstream app, there is a privacy-respecting alternative that is equally functional, often free, and increasingly easy to use. You do not have to be a security researcher or a technical expert to make meaningful improvements to your digital privacy. You just have to know where to start. This article covers the full privacy stack, from the apps you use every day all the way down to the operating system itself, and then beyond it, to the data brokers, smart devices, and hidden trackers that collect information about you without any app you chose to install. Take it one step at a time.</p>
 
-      <h2>Secure and Encrypted Messaging Apps</h2>
+      <h2 id="secure-and-encrypted-messaging-apps">Secure and Encrypted Messaging Apps</h2>
 
       <p>When you send a regular text message or use a mainstream messaging app, your conversations travel across servers operated by companies that can read them. End-to-end encryption changes that. The idea is simple: your message is scrambled into unreadable code on your device before it ever leaves, and it can only be unscrambled by the specific device of the person you sent it to. Nobody in between, not the company running the service, not your internet provider, not a hacker intercepting the traffic, can read it. Only you and your recipient hold the keys.</p>
 
@@ -119,7 +90,7 @@
 
       <p>Metadata is the data about your data. It is the envelope, not the letter. Even when the content of a message is private, the pattern of who sends messages to whom, how often, and at what hours is remarkably revealing. Governments and intelligence agencies have long recognized that metadata can be more useful than content. Choosing Signal means you are protecting both.</p>
 
-      <h2>Privacy Respecting Web Browsers</h2>
+      <h2 id="privacy-respecting-web-browsers">Privacy Respecting Web Browsers</h2>
 
       <p>Your web browser is the window through which you experience the internet, and the browser you choose determines how much of your activity gets reported back to third parties. Google Chrome is the dominant browser globally, and for good reason: it is fast, well-supported, and familiar. But Chrome is a Google product, built by an advertising company whose core business depends on knowing as much about you as possible. Chrome reports browsing data to Google, integrates deeply with your Google account, and has weakened third-party ad blocking through its move to a new extension framework called Manifest V3, which no longer allows the full version of uBlock Origin to run at all. Google also abandoned its long-promised plan to phase out third-party tracking cookies, and in 2025 it began permitting advertisers to use fingerprinting, a tracking technique covered later in this article. Using Chrome is, in effect, opting into Google's surveillance network by default.</p>
 
@@ -135,7 +106,7 @@
 
       <p>Tor is slower than a conventional browser because of this multi-hop routing, and some websites behave differently when accessed through Tor. But for users who need maximum anonymity, including journalists communicating with sources, activists in repressive environments, or anyone conducting sensitive research, Tor Browser is the tool. It is maintained by the Tor Project, a nonprofit organization, and it is completely free. It does not require installation and can be run directly from a USB drive.</p>
 
-      <h2>Privacy Respecting Search Engines</h2>
+      <h2 id="privacy-respecting-search-engines">Privacy Respecting Search Engines</h2>
 
       <p>Every search you run on Google is logged, stored, and used to build a profile of your interests, health concerns, political views, purchasing intentions, and personal life. That profile is the engine of Google's advertising business. It can also be subpoenaed by law enforcement, shared with third parties, or exposed in a data breach. Most people search for things they would not want on a billboard. A private search engine means those queries stay private.</p>
 
@@ -149,7 +120,7 @@
 
       <p>The tradeoff across these options is roughly: convenience and result quality versus depth of privacy and independence. DuckDuckGo and Startpage are the easiest switches. Brave Search offers genuine independence. SearXNG offers maximum transparency and customization. All of them are a meaningful improvement over Google for everyday use.</p>
 
-      <h2>Secure Email Services</h2>
+      <h2 id="secure-email-services">Secure Email Services</h2>
 
       <p>Email is one of the oldest forms of digital communication and one of the most intimate. Decades of correspondence, financial statements, medical communications, and personal relationships: it all lives in your inbox. Gmail processes this content to serve targeted advertising and build your Google profile. Outlook is not significantly better in this regard. Both services also operate under US jurisdiction, which carries significant legal implications for what authorities can demand from them.</p>
 
@@ -161,7 +132,7 @@
 
       <p>Switching email providers is a larger commitment than switching a browser or search engine. Your email address is tied to dozens or hundreds of accounts and services. A practical approach is to start your new secure address and use it going forward for new accounts and sensitive communications, while gradually migrating existing accounts over time. You do not have to abandon your old address overnight. The goal is to progressively reduce what flows through unencrypted corporate inboxes and increase what flows through providers who cannot read your mail.</p>
 
-      <h2>Private and Secure Note Taking Apps</h2>
+      <h2 id="private-and-secure-note-taking-apps">Private and Secure Note Taking Apps</h2>
 
       <p>Notes apps hold some of the most sensitive material on your devices: journal entries, passwords, personal plans, medical information, financial figures. Most popular notes apps are designed around cloud sync and convenience, which means your notes sit on company servers in a format the company can access. Google Keep has no end-to-end encryption. Apple Notes offers it only as an optional, per-note feature that most users never enable. Notion, the popular workspace tool, encrypts data on its servers but holds the keys itself, so nothing is end-to-end encrypted and the company has broad access to your content. For anyone who uses a notes app as a genuine repository of private thought, this is a significant exposure.</p>
 
@@ -173,7 +144,7 @@
 
       <p>The core choice in private note-taking is between local-first apps like Obsidian and encrypted cloud apps like Notesnook and Standard Notes. Local-first means your notes never leave your device unless you explicitly choose to sync them, which is the ultimate privacy guarantee, but it requires you to manage your own backup and sync strategy. Encrypted cloud apps are more convenient and handle sync automatically, but you are trusting the provider's implementation of encryption. Both are vastly more private than Google Keep or Apple Notes.</p>
 
-      <h2>Privacy Respecting Cloud Storage</h2>
+      <h2 id="privacy-respecting-cloud-storage">Privacy Respecting Cloud Storage</h2>
 
       <p>Cloud storage is enormously convenient, and the most popular services, including Google Drive, iCloud, and Dropbox, make it effortless to access your files from anywhere. The cost is that those companies can access your files. Google Drive is not end-to-end encrypted. Google holds the encryption keys, which means Google staff can technically access your content, and law enforcement can compel Google to hand it over. iCloud operates similarly; Apple has access to files stored in standard iCloud and has complied with thousands of law enforcement requests. Dropbox is also not end-to-end encrypted by default.</p>
 
@@ -187,7 +158,7 @@
 
       <p><strong>Nextcloud</strong> is the self-hosted option for technically inclined users who want complete ownership of their storage infrastructure. You run Nextcloud on your own server, whether a home server, a rented VPS, or a Raspberry Pi, and your files never touch anyone else's hardware. Nextcloud is open source and offers end-to-end encryption alongside extensive functionality including calendars, contacts, collaboration tools, and more. The learning curve is real, but for users who are comfortable with self-hosting, Nextcloud provides the maximum possible control over your data.</p>
 
-      <h2>Private Photo Storage</h2>
+      <h2 id="private-photo-storage">Private Photo Storage</h2>
 
       <p>Your photo library may be the most personal archive you own. It contains your family, your friends, your home, your travels, your documents, and years of your life in chronological order. Google Photos and iCloud Photos are convenient, but they do far more than store images. They run machine learning across your entire library to recognize faces, identify places, read text in screenshots and documents, and categorize what is in each picture. Google Photos is not end-to-end encrypted, and iCloud Photos is only end-to-end encrypted if you turn on Advanced Data Protection. On top of that, every photo you take carries hidden location data, a risk covered in more detail in the OpSec section at the end of this article.</p>
 
@@ -199,7 +170,7 @@
 
       <p>If you already use Proton, <strong>Proton Drive</strong> also offers encrypted photo backup from your phone, which is the simplest option if you would rather not add another service. Whichever route you take, the principle is the same: your photos should be readable by you and the people you choose to share them with, not by the company storing them.</p>
 
-      <h2>Password Managers and Two-Factor Authentication</h2>
+      <h2 id="password-managers-and-two-factor-authentication">Password Managers and Two-Factor Authentication</h2>
 
       <p>Passwords are the keys to every account you own, and how you store them matters. Many people let their browser save their passwords, which ties every login they have to their Google or Apple account. Many more simply reuse the same handful of passwords everywhere, which means a single data breach at one website can unlock dozens of others. A dedicated password manager solves both problems. It generates a long, random, unique password for every account and stores them all in an encrypted vault that only you can unlock with a single master password. For a deeper look at how password attacks, two-factor authentication, and passkeys actually work, see the companion article <a href="article-cybersecurity.html">Everyday Cybersecurity Habits That Actually Matter</a>.</p>
 
@@ -213,7 +184,7 @@
 
       <p>Passkeys are the next step beyond passwords entirely. A passkey is a cryptographic key stored on your device that logs you in with your fingerprint, face, or device PIN, and it cannot be phished because it only works on the real website it was created for. Apple and Google both push you to store passkeys inside their own ecosystems, which makes it harder to ever leave. Bitwarden, Proton Pass, and KeePassXC can all store passkeys too, which gives you the security benefit without the lock-in.</p>
 
-      <h2>Private Keyboards</h2>
+      <h2 id="private-keyboards">Private Keyboards</h2>
 
       <p>Your keyboard is the one app that sees everything you type: every message, every search, every note, and every password, before any encryption is ever applied. Signal can protect a message in transit, but the keyboard you typed it with saw it first. This makes the keyboard one of the most overlooked privacy risks on a phone. Google's Gboard and Microsoft's SwiftKey both offer cloud-powered features such as smarter predictions, voice typing, and GIF search, all of which involve sending data to company servers, and both collect usage statistics by default. In 2024, researchers at the Citizen Lab found that several of the most popular cloud-based keyboard apps in China had encryption flaws that could expose what people typed to anyone watching the network, affecting up to a billion users. A keyboard that connects to the internet is a keyboard that can leak.</p>
 
@@ -223,7 +194,7 @@
 
       <p>On iOS, the options are more limited because Apple restricts what third-party keyboards can do. For most iPhone users, Apple's built-in keyboard, which does its predictive learning on the device, is the most private choice. If you do install a third-party keyboard on iOS, avoid granting it Full Access, the permission that allows it to connect to the internet. And on any platform, be mindful of voice dictation: unless a feature is explicitly described as running on your device, your voice is likely being sent to a server to be transcribed.</p>
 
-      <h2>Privacy Respecting Maps and Navigation Apps</h2>
+      <h2 id="privacy-respecting-maps-and-navigation-apps">Privacy Respecting Maps and Navigation Apps</h2>
 
       <p>Maps and navigation apps are among the most invasive applications on your phone, and they are rarely thought about in that context. When you use Google Maps or Apple Maps, you are not just getting directions. You are feeding a continuous, detailed record of your physical movements to one of the largest data companies in the world. These apps track where you go, when you go there, how long you stay, how often you return, and what route you take. Over time this builds a profile of your life that is extraordinarily detailed and difficult to replicate through any other means.</p>
 
@@ -241,7 +212,7 @@
 
       <p>It is worth noting that offline maps are not just a privacy feature, they are a practical one. Downloaded maps work without cell service, do not consume mobile data, and load faster than maps fetched over a network. Before traveling to an unfamiliar city or hiking in an area with unreliable coverage, downloading the relevant region in advance means your navigation works reliably regardless of connectivity. All of the apps above support offline downloads, and establishing the habit of downloading your region before you need it is one of the more useful things you can do regardless of your reasons for switching.</p>
 
-      <h2>AI Assistants and Chatbots</h2>
+      <h2 id="ai-assistants-and-chatbots">AI Assistants and Chatbots</h2>
 
       <p>AI chatbots have quickly become one of the most intimate technologies people use. People ask them about symptoms they have not told a doctor about, paste in contracts and work documents, work through relationship problems, and share code from private projects. All of that typically lives on the provider's servers. Depending on the company and your settings, your conversations may be retained for long periods, reviewed by human staff to improve the product, and used to train future AI models. For many services, training on your conversations is switched on by default and has to be turned off manually.</p>
 
@@ -253,7 +224,7 @@
 
       <p>The most private option of all is to run an AI model on your own computer. Tools like <strong>Ollama</strong> and <strong>LM Studio</strong> make it surprisingly easy to download and run open-weight models, which are AI models whose underlying files are freely published, entirely on your own hardware. Nothing you type ever leaves your machine. The tradeoff is that local models need a reasonably powerful computer, and they are generally less capable than the largest commercial models. For summarizing documents, drafting text, answering questions, and help with code, however, they are more than good enough for many everyday tasks, and they are improving quickly. The companion article <a href="article-local-ai.html">Local AI: How to Run Your Own Models Privately and Securely</a> covers how to choose hardware and models, and how to set up local AI safely.</p>
 
-      <h2>Virtual Private Networks and Why They Matter</h2>
+      <h2 id="virtual-private-networks-and-why-they-matter">Virtual Private Networks and Why They Matter</h2>
 
       <p>A VPN, or Virtual Private Network, encrypts your internet traffic and routes it through a server operated by the VPN provider before it reaches the open internet. This means two things practically: your internet service provider cannot see what you are doing online, and websites you visit see the VPN server's IP address rather than your real one. This is useful on untrusted networks like public Wi-Fi, for accessing content that is geographically restricted, and for preventing your ISP from logging and selling your browsing activity, which is legal in many jurisdictions.</p>
 
@@ -271,7 +242,7 @@
 
       <p><strong>ExpressVPN</strong> is one of the longest-running and most recognized names in the consumer VPN market. It covers a very large server network across numerous countries, is consistently fast, and has polished apps on every major platform. It has undergone independent audits and has a no-logs policy. ExpressVPN is now owned by Kape Technologies, a company with a complicated history in the adware space, and that ownership has led some in the privacy community to lower their confidence in it compared to earlier years. It remains a functional and widely used product, but users who prioritize trust and transparency over convenience will likely prefer Mullvad or Proton.</p>
 
-      <h2>Encrypted DNS and Network-Wide Blocking</h2>
+      <h2 id="encrypted-dns-and-network-wide-blocking">Encrypted DNS and Network-Wide Blocking</h2>
 
       <p>Every time you visit a website, your device first has to look up where that website lives, the same way you would look up a name in a phone book to find a number. This lookup system is called DNS, the Domain Name System. By default, these lookups go to your internet provider, and traditionally they are sent completely unencrypted. That means your internet provider, and anyone else on your network, can see a list of every website you visit, even when the pages themselves are protected by HTTPS. It is one of the simplest ways your browsing history leaks, and one of the easiest to fix.</p>
 
@@ -283,7 +254,7 @@
 
       <p>If you already use a trustworthy VPN, it usually handles your DNS lookups as well, so this step overlaps. But encrypted DNS is lighter, free, and takes about two minutes to set up, which makes it a worthwhile change even for people who are not ready to use a VPN full time.</p>
 
-      <h2>Privacy Respecting Operating Systems: Desktop and Mobile</h2>
+      <h2 id="privacy-respecting-operating-systems-desktop-and-mobile">Privacy Respecting Operating Systems: Desktop and Mobile</h2>
 
       <p>Everything discussed so far, the apps, the browsers, the search engines, runs on top of an operating system. That operating system is the foundation of your entire privacy setup, and it is the layer most people never think about. If your operating system is actively collecting data about you, then even the most privacy-focused apps running on top of it are compromised at the base level.</p>
 
@@ -317,7 +288,7 @@
 
       <p>The operating system spectrum, from most usable to most private, roughly runs: stock Android, stock iOS, CalyxOS, GrapheneOS, and then specialized systems like Tails and Whonix for specific high-security use cases. Moving further along this spectrum requires more effort and occasionally more hardware. But every step matters, and moving even one step in the right direction is meaningful progress.</p>
 
-      <h2>The Tracking You Cannot Uninstall</h2>
+      <h2 id="the-tracking-you-cannot-uninstall">The Tracking You Cannot Uninstall</h2>
 
       <p>Everything covered so far involves software you choose to run. But a large share of the surveillance economy operates without any app you installed and without your knowledge at all. Companies whose names you have probably never heard collect, combine, and sell information about you every day. Switching to Signal and GrapheneOS does not touch any of it. Protecting yourself here takes a different set of habits.</p>
 
@@ -335,7 +306,7 @@
 
       <p>A newer source of exposure comes from <strong>age verification laws</strong>. Governments around the world, including the United Kingdom through its Online Safety Act and a growing number of US states, now require many websites and platforms to verify that users are adults. In practice, that often means uploading a photo of your government ID or a scan of your face, frequently to a third-party verification company you have never heard of. Whatever the intentions behind these laws, they create new databases linking real identities to online accounts, and those databases get breached. In 2025, a breach at a third-party vendor used by Discord exposed government ID photos belonging to roughly seventy thousand users who had submitted them during age verification appeals. Where you have a choice, prefer verification methods that do not require uploading an ID, and avoid handing over identity documents to any service that does not truly need them.</p>
 
-      <h2>Smart Devices: TVs, Speakers, Doorbells, and Cars</h2>
+      <h2 id="smart-devices-tvs-speakers-doorbells-and-cars">Smart Devices: TVs, Speakers, Doorbells, and Cars</h2>
 
       <p>The internet is no longer just on your computer and phone. It is in your television, your speaker, your doorbell, your thermostat, and your car. These connected devices are often the least private technology people own, partly because the hardware is frequently sold cheaply and the real business model is the data the device collects once it is in your home.</p>
 
@@ -349,7 +320,7 @@
 
       <p>The general principle for any smart device is simple. Before buying, ask whether it actually needs to be connected to the internet to do its job. Prefer products that work locally without a cloud account. And if you do bring connected devices home, put them on a separate guest network so that a compromised camera or television cannot reach your computers and phones.</p>
 
-      <h2>Common OpSec Mistakes That Expose People Despite Good Tools</h2>
+      <h2 id="common-opsec-mistakes-that-expose-people-despite-good-tools">Common OpSec Mistakes That Expose People Despite Good Tools</h2>
 
       <p>Privacy-respecting software is only part of the equation. The other part is behavior. Operational security, commonly called OpSec, is the practice of protecting sensitive information through the choices you make, not just the tools you use. The uncomfortable truth is that the most sophisticated surveillance techniques in use today do not crack encryption. They work around it, by exploiting the habits of the person using it. You can run Signal, GrapheneOS, and Tor Browser and still expose yourself through simple, avoidable mistakes.</p>
 
@@ -363,7 +334,7 @@
 
       <p><strong>Using phone numbers as identifiers.</strong> Phone numbers are deeply tied to real identity. Your carrier knows your name and billing address. Law enforcement can subpoena that information. Platforms that require phone verification for accounts now have a link between your account and a number traced back to you. When signing up for services where privacy matters, use a VoIP number, a virtual phone number not tied to your real identity or carrier. Services like MySudo or JMP.chat provide these. On Signal, setting a username and hiding your phone number means the people you chat with never need to know it. Some countries also allow purchasing SIM cards without identity verification, though this varies by jurisdiction. Avoid giving your real phone number to any service where it is not strictly necessary.</p>
 
-      <h2>Closing Thoughts</h2>
+      <h2 id="closing-thoughts">Closing Thoughts</h2>
 
       <p>Privacy is not a destination you arrive at once you have replaced every app and installed a new operating system. It is a practice, a series of deliberate choices about who gets access to your information and on what terms. The goal is not perfection. The goal is to make intentional decisions rather than passive ones.</p>
 
@@ -372,113 +343,51 @@
       <p>Choosing a tool is not a one-time decision, either. The companies behind these tools change over time, through new owners, new leadership, and new priorities, and those changes can matter as much as the encryption itself. In October 2026, 404 Media reported, based on employee accounts and leaked internal messages, that Proton's CEO had pushed staff hard to use AI in their work and had dismissed an employee's request for a few days of security testing before a release. The reporting drew strong criticism from users, and the CEO later called off a planned internal review of employees' AI use and acknowledged a communication failure on his part. It is just as important to be clear about what the reporting did not say: there was no breach, and no flaw was found in Proton's encryption. Proton's apps remain open source, and its services remain solid choices, which is why they still appear throughout this article. The lesson reaches well beyond one company. End-to-end encryption protects your data from the provider, but you are still trusting that provider to build and test its software carefully, and how its leadership treats security review is part of that trust. Keep up with the news about the tools you rely on, favor open-source software whose code others can inspect, and treat your choices as something to revisit rather than something you settle once and forget. Spreading your most important accounts across more than one provider also limits how much any single company's decisions can affect you, a tradeoff covered in the companion article <a href="article-cybersecurity.html">Everyday Cybersecurity Habits That Actually Matter</a>.</p>
 
       <p>Each change you make reduces the surface area of your digital footprint. Each tool you replace with a privacy-respecting alternative is one fewer company with access to your life. Over time, these choices compound. You build a stack that is genuinely yours, tools that work for you instead of tools that work on you. Privacy is not paranoia. It is ownership. And it is well within reach.</p>
-    </div>
-
-    <section class="comments-section">
-      <div id="comments-list"><p class="comments-loading">Loading comments...</p></div>
-      <div class="comment-form-wrap">
-        <p class="comments-heading">LEAVE A COMMENT</p>
-        <form id="comment-form" novalidate>
-          <label class="comment-form-label" for="comment-name">Name</label>
-          <input class="comment-form-input" type="text" id="comment-name" placeholder="Your name" autocomplete="name" required />
-          <label class="comment-form-label" for="comment-message">Message</label>
-          <textarea class="comment-form-textarea" id="comment-message" placeholder="Your message..." rows="4" required></textarea>
-          <p class="comment-form-error" id="comment-form-error" style="display:none;"></p>
-          <input type="text" id="comment-hp" name="website" autocomplete="off" tabindex="-1" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0;width:0;border:0;padding:0;" />
-          <button class="comment-submit-btn" type="submit" id="comment-submit-btn">POST COMMENT</button>
-        </form>
+          </div>
+          <a class="next-story" href="article-cybersecurity.html">
+            <span>Read next <span aria-hidden="true">↗</span></span>
+            <strong>Everyday Cybersecurity Habits That Actually Matter</strong>
+          </a>
+          <section class="comments-section" id="comments" data-post="article-privacy">
+            <h2>Comments</h2>
+            <div aria-live="polite" id="comments-list"><p class="comments-loading">Loading comments...</p></div>
+            <div class="comment-form-wrap">
+              <p class="comments-heading">Leave a comment</p>
+              <form id="comment-form" novalidate>
+                <label class="comment-form-label" for="comment-name">Name</label>
+                <input class="comment-form-input" type="text" id="comment-name" placeholder="Your name" autocomplete="name" required />
+                <label class="comment-form-label" for="comment-message">Message</label>
+                <textarea class="comment-form-textarea" id="comment-message" placeholder="Your message…" rows="4" required></textarea>
+                <p class="comment-form-error" role="alert" id="comment-form-error" style="display:none;"></p>
+                <input type="text" id="comment-hp" name="website" autocomplete="off" tabindex="-1" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0;width:0;border:0;padding:0;" />
+                <button class="comment-submit-btn" type="submit" id="comment-submit-btn" disabled>Post comment</button>
+              </form>
+            </div>
+          </section>
+        </div>
       </div>
-    </section>
-    <script>
-    (function () {
-      var SUPABASE_URL     = 'https://nrwqzxxqivsknkxusdjq.supabase.co';
-      var SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5yd3F6eHhxaXZza25reHVzZGpxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU4NzQzNDEsImV4cCI6MjA5MTQ1MDM0MX0.XIsvFBQ1MfP2RtVZEJ7V8puD0-willRK1MoigskOLkU';
-      var POST_SLUG        = 'article-privacy';
-
-      var listEl = document.getElementById('comments-list');
-      var form   = document.getElementById('comment-form');
-      var nameEl = document.getElementById('comment-name');
-      var msgEl  = document.getElementById('comment-message');
-      var errEl  = document.getElementById('comment-form-error');
-      var btn    = document.getElementById('comment-submit-btn');
-
-      // Guard: verify Supabase CDN loaded before doing anything
-      if (typeof window.supabase === 'undefined') {
-        console.error('[Comments] Supabase CDN failed to load. window.supabase is undefined.');
-        listEl.innerHTML = '<p class="comments-empty">Could not initialize comments. Please refresh the page.</p>';
-        return;
-      }
-
-      var client = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-      console.log('[Comments] Supabase client initialized for slug:', POST_SLUG);
-
-      function esc(s) {
-        return String(s)
-          .replace(/&/g, '&amp;').replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-      }
-
-      async function load() {
-        listEl.innerHTML = '<p class="comments-loading">Loading comments...</p>';
-        var res = await client
-          .from('comments')
-          .select('id,name,message,created_at')
-          .eq('post_slug', POST_SLUG)
-          .order('created_at', { ascending: true });
-        if (res.error) {
-          console.error('[Comments] fetch error:', res.error);
-          listEl.innerHTML = '<p class="comments-empty">Could not load comments. Please refresh the page.</p>';
-          return;
-        }
-        console.log('[Comments] fetched', res.data ? res.data.length : 0, 'comments');
-        if (!res.data || res.data.length === 0) {
-          listEl.innerHTML = '<p class="comments-empty">No comments yet. Be the first to leave one.</p>';
-          return;
-        }
-        listEl.innerHTML = res.data.map(function (c) {
-          var d  = new Date(c.created_at);
-          var ds = d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })
-                 + ' \u00b7 '
-                 + d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
-          return '<div class="comment-card">'
-            + '<div class="comment-author">' + esc(c.name) + '</div>'
-            + '<div class="comment-date">' + ds + '</div>'
-            + '<div class="comment-message">' + esc(c.message) + '</div>'
-            + '</div>';
-        }).join('');
-      }
-
-      form.addEventListener('submit', async function (e) {
-        e.preventDefault();
-        errEl.style.display = 'none';
-        var name = nameEl.value.trim();
-        var msg  = msgEl.value.trim();
-        if (!name || !msg) return;
-        var hp = document.getElementById('comment-hp');
-        if (hp && hp.value.length > 0) return;
-        btn.disabled = true;
-        btn.textContent = 'POSTING\u2026';
-        var res = await client
-          .from('comments')
-          .insert([{ post_slug: POST_SLUG, name: name, message: msg }]);
-        btn.disabled = false;
-        btn.textContent = 'POST COMMENT';
-        if (res.error) {
-          console.error('[Comments] insert error:', res.error);
-          errEl.textContent = 'Comment could not be posted. Please try again.';
-          errEl.style.display = 'block';
-          return;
-        }
-        nameEl.value = '';
-        msgEl.value  = '';
-        await load();
-      });
-
-      load();
-    })();
-    </script>
+    </article>
   </main>
 
-  <script src="script.js"></script>
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <p>Designed &amp; Built by <span class="accent">Carl Masters</span></p>
+      <p class="footer-sub">© 2026 &mdash; All rights reserved</p>
+    </div>
+  </footer>
+
+  <!-- Back to top -->
+  <button id="backToTopBtn" aria-label="Back to top">↑</button>
+
+  <!-- ===== UNIFIED MODAL ===== -->
+  <div class="modal-overlay" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal-card" id="modalCard">
+      <button class="modal-close" id="modalClose" aria-label="Close">&times;</button>
+      <h3 class="modal-title" id="modalTitle"></h3>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
 </body>
 </html>

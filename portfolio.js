@@ -310,8 +310,7 @@
   eventLog.hidden = true;
   deepLink();
 
-  const jump = $('#quickFind');
-  function search() {
+  setupQuickFind('Search portfolio', 'Projects, events, articles, skills…', () => {
     const results = [];
     for (const [label,items] of [['Project',builds], ['Event',events], ['Background',milestones]]) {
       items.forEach(item=>results.push({
@@ -329,51 +328,6 @@
       title:txt(section,'h2'),label:'Section',action:()=>{ location.hash=section.id; }
     }));
     sections.push({title:'Open terminal',label:'Action',action:()=>$('#openTerminalBtn').click()});
-    Modal.open({title:'Search portfolio',render(root) {
-      const input = el('input','find');
-      input.type = 'search';
-      input.autofocus = true;
-      input.placeholder = 'Projects, events, articles, skills…';
-      input.setAttribute('aria-label','Search portfolio');
-      const matches = el('div','matches');
-      root.append(input,matches);
-      let index = 0;
-      const select = (n) => {
-        const buttons = $$('button',matches);
-        if (!buttons.length) return;
-        index = (n+buttons.length)%buttons.length;
-        buttons.forEach((b,i)=>b.classList.toggle('selected',i===index));
-        buttons[index].scrollIntoView({block:'nearest',behavior:'instant'});
-      };
-      const update = () => {
-        const q=input.value.trim().toLowerCase();
-        const catalog = q ? [...sections,...results] : sections;
-        const filtered = catalog.filter(r=>[r.title,r.label,r.keywords].join(' ').toLowerCase().includes(q));
-        matches.replaceChildren(...filtered.map(r=>{
-          const b=button(r.title,'',()=>{Modal.close(); r.action();});
-          b.append(el('small','',r.label));
-          return b;
-        }));
-        if (!filtered.length) matches.append(el('p','count','No matches. Try another term.'));
-        select(0);
-      };
-      input.oninput=update;
-      input.onkeydown=e=>{
-        if (e.key==='ArrowDown'||e.key==='ArrowUp') {
-          e.preventDefault();
-          select(index+(e.key==='ArrowDown'?1:-1));
-        } else if (e.key==='Enter') { e.preventDefault(); $('.selected',matches)?.click(); }
-      };
-      update();
-
-    }});
-  }
-  jump.onclick=search;
-  document.addEventListener('keydown', e=>{
-    if(e.key==='Escape' && navLinksEl.classList.contains('mobile-open')) hamburger.click();
-    if (!(e.metaKey||e.ctrlKey) || e.key.toLowerCase()!=='k' || $('.term-overlay')) return;
-    e.preventDefault();
-    if (Modal.isOpen()) Modal.close();
-    else search();
+    return {sections, results};
   });
 })();
