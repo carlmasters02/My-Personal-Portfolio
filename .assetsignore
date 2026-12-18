@@ -1,0 +1,5 @@
+# Only the public website belongs in the static asset bundle.
+/.*
+/*.md
+/wrangler.jsonc
+/node_modules/
